@@ -5,6 +5,6 @@ body{font-family:"DM Sans",system-ui,sans-serif!important;background-color:var(-
 @media(max-width:650px){.hero{padding-top:48px!important}.hero h1{font-size:clamp(58px,15vw,86px)!important}.game{border-radius:13px!important}}
 
 /* Arcade Lab identity system */
-:root{--bg:#080b16;--panel:#111a2b;--line:#28344d;--muted:#9ba6bd;--lime:#c6ff4d;--cyan:#51e7e0;--violet:#a78bfa;--orange:#ffb36b;--white:#f5f7ff}
+:root{--bg:#080b16;--panel:#111a2b;--line:#28344d;--muted:#9ba6bd;--lime:#c6ff4d;--mint:var(--lime);--cyan:#51e7e0;--violet:#a78bfa;--orange:#ffb36b;--white:#f5f7ff}
 .logo-img{display:block;width:44px;height:44px;object-fit:contain;flex:none}
 .brand:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--lime);outline-offset:4px}
