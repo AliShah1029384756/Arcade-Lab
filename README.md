@@ -11,6 +11,7 @@ A growing collection of polished, free-to-play browser games — built for quick
 - **[Space Invaders](./games/space-invaders/)** — Defend the galaxy in a wave-based space shooter with touch and keyboard controls.
 
 ### Think & Strategy
+- **[Sudoku](./games/sudoku/)** — Fill a 9×9 grid with unique numbers using three difficulties, pencil notes and hints.
 - **[2048](./games/2048/)** — Slide and merge matching tiles, with undo and best-score tracking.
 - **[Word Quest](./games/word-quest/)** — Crack a hidden five-letter English word in six tries, with daily and practice modes.
 - **[Minesweeper](./games/minesweeper/)** — Reveal safe tiles, read number clues and flag mines across three difficulties.
