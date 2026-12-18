@@ -11,6 +11,8 @@ A growing collection of polished, free-to-play browser games — built for quick
 - **[Space Invaders](./games/space-invaders/)** — Defend the galaxy in a wave-based space shooter with touch and keyboard controls.
 - **[Connect Four](./games/connect-four/)** — A classic strategy game for two local players or a solo match against the computer.
 
+- **[Tic Tac Toe](./games/tic-tac-toe/)** — A quick X/O duel with same-device multiplayer and three CPU difficulty levels.
+
 ## Collection direction
 
 Arcade Lab is growing into a mobile-first, same-device mini-game collection. The long-term categories, planned games and release-quality checklist are tracked in [GAME-ROADMAP.md](./GAME-ROADMAP.md).
