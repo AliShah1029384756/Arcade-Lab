@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b16"><meta name="description" content="Play Sky Hopper at Arcade Lab. A one-touch flight challenge with quick retries and endless arcade fun.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../arcade-theme.css">
+<title>Sky Hopper — Arcade Lab</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#080b16;color:#f5f7ff;font-family:"DM Sans",system-ui,sans-serif}body{padding:12px;overscroll-behavior:none}.shell{width:min(100%,620px);margin:auto;display:grid;gap:12px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}.brand img{width:40px;height:40px}.brand strong{display:block;font-size:13px;letter-spacing:.15em}.brand small{display:block;color:#9ba6bd;font-size:10px;letter-spacing:.12em}.back{color:#c6ff4d;text-decoration:none;font-size:12px;font-weight:800}.intro{text-align:center}.kicker{color:#c6ff4d;font-size:10px;font-weight:900;letter-spacing:.22em}.intro h1{font:900 clamp(40px,9vw,62px)/.95 "Barlow Condensed",Impact,sans-serif;margin:6px 0;text-transform:uppercase}.intro h1 span{color:#51e7e0}.intro p{color:#9ba6bd;font-size:12px;margin:0}.panel{padding:12px;background:linear-gradient(145deg,#151f32,#0c1322);border:1px solid #35415c;border-radius:16px;box-shadow:0 20px 65px #0005}.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px}.stat{text-align:center;background:#080f1d;border:1px solid #28344d;border-radius:10px;padding:7px}.stat small{display:block;color:#9ba6bd;font-size:9px;letter-spacing:.13em}.stat b{display:block;font-size:22px;font-variant-numeric:tabular-nums}.stat:first-child b{color:#c6ff4d}.stat:last-child b{color:#51e7e0}.stage{position:relative;width:min(100%,420px);margin:auto;aspect-ratio:420/640;border:1px solid #40516b;border-radius:13px;overflow:hidden;background:#8bdcf0;touch-action:manipulation;box-shadow:0 12px 35px #0005}.stage canvas{display:block;width:100%;height:100%;touch-action:manipulation}.overlay{position:absolute;inset:0;display:grid;place-items:center;padding:18px;background:#06101bb8;backdrop-filter:blur(4px)}.overlay.hide{display:none}.dialog{width:min(100%,300px);text-align:center;padding:22px 18px;background:linear-gradient(145deg,#192840,#0b1425);border:1px solid #65734c;border-radius:14px}.dialog h2{font:900 32px "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;margin:7px 0}.dialog p{color:#b7c4d8;font-size:12px;line-height:1.65;margin:0 0 15px}.btn{border:0;border-radius:8px;background:#c6ff4d;color:#10170a;font-weight:900;padding:12px 20px;cursor:pointer}.toolbar{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:11px}.toolbar button{background:#101a2c;border:1px solid #35415c;color:#dce4f4;border-radius:8px;padding:10px 14px;font:800 11px "DM Sans",sans-serif;cursor:pointer}.toolbar button:focus-visible,.btn:focus-visible{outline:2px solid #c6ff4d;outline-offset:3px}.help{text-align:center;color:#9ba6bd;font-size:11px;line-height:1.65;margin:10px 0 0}.help b{color:#f5f7ff}.footer{text-align:center;color:#74809a;font-size:9px;letter-spacing:.14em;padding-bottom:8px}@media(max-width:480px){body{padding:9px 7px}.shell{gap:10px}.panel{padding:8px}.brand img{width:36px;height:36px}.stat{padding:6px 3px}.stat b{font-size:19px}.help{font-size:10px}}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body><main class="shell">
+<header class="top"><a class="brand" href="../../"><img src="../../assets/brand/arcade-symbol.svg" alt=""><span><strong>ARCADE LAB</strong><small>PLAY · EXPLORE · REPEAT</small></span></a><a class="back" href="../../">← GAME SHELF</a></header>
+<section class="intro"><div class="kicker">GAME 013 · ONE-TOUCH ARCADE</div><h1>SKY <span>HOPPER</span></h1><p>Tap to fly. Thread the gaps. Chase your best run.</p></section>
+<section class="panel" aria-label="Sky Hopper game">
+<div class="stats"><div class="stat"><small>SCORE</small><b id="score">0</b></div><div class="stat"><small>BEST</small><b id="best">0</b></div><div class="stat"><small>MEDAL</small><b id="medal">—</b></div></div>
+<div class="stage" id="stage"><canvas id="game" role="img" aria-label="Sky Hopper game field. Tap or press Space to flap through the gaps."></canvas><div class="overlay" id="overlay"><div class="dialog"><div class="kicker" id="dialogKicker">ARCADE LAB · GAME 013</div><h2 id="dialogTitle">Ready for takeoff?</h2><p id="dialogText">Tap the screen or press Space to flap. Stay airborne, pass through the gaps and avoid the pipes and ground.</p><button class="btn" id="start">START FLIGHT</button></div></div></div>
+<div class="toolbar"><button id="pause">Ⅱ PAUSE</button><button id="restart">↻ RESTART</button><button id="sound">♫ SOUND: ON</button></div>
+<p class="help"><b>Mobile:</b> Tap anywhere in the sky to flap &nbsp;·&nbsp; <b>Desktop:</b> Space / ↑ / click<br>Each gate passed earns 1 point. Best score is saved on this device.</p>
+</section><div class="footer">BUILT FOR THE BROWSER · MOBILE + DESKTOP</div></main>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id),canvas=$('game'),ctx=canvas.getContext('2d'),stage=$('stage');
+const W=420,H=640,GROUND=566,PIPE_W=68,BASE_GAP=174;
+let dpr=1,state='ready',raf=0,last=0,acc=0,score=0,best=0,bird={x:112,y:280,vy:0,r:15,angle:0},pipes=[],particles=[],clouds=[],soundOn=true,audio=null,world=0,shake=0,flapPulse=0;
+const rand=(a,b)=>a+Math.random()*(b-a);
+try{best=Number(localStorage.getItem('arcadeLab.skyHopper.best'))||0}catch(_){}
+$('best').textContent=best;
+function resize(){const r=stage.getBoundingClientRect();dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.round(r.width*dpr);canvas.height=Math.round(r.height*dpr);ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);draw()}
+function tone(f=520,d=.07,type='sine'){if(!soundOn)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();const o=audio.createOscillator(),g=audio.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.045,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+d);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+d)}catch(_){}}
+function reset(){score=0;world=0;shake=0;particles=[];bird={x:112,y:280,vy:0,r:15,angle:0};pipes=[];for(let i=0;i<3;i++)pipes.push(makePipe(W+100+i*205));updateStats();draw()}
+function gapSize(){return Math.max(132,BASE_GAP-Math.floor(score/8)*5)}
+function makePipe(x){const gap=gapSize(),center=rand(165,GROUND-125);return{x,center,gap,scored:false}}
+function updateStats(){$('score').textContent=score;$('best').textContent=best;$('medal').textContent=score>=30?'GOLD':score>=20?'SILVER':score>=10?'BRONZE':'—'}
+function overlay(title,copy,button,kicker){$('dialogTitle').textContent=title;$('dialogText').textContent=copy;$('start').textContent=button;$('dialogKicker').textContent=kicker;$('overlay').classList.remove('hide')}
+function hideOverlay(){$('overlay').classList.add('hide')}
+function start(){reset();state='playing';hideOverlay();last=0;acc=0;raf=requestAnimationFrame(loop);flap()}
+function flap(){if(state==='ready'){start();return}if(state!=='playing')return;bird.vy=-405;bird.angle=-.42;flapPulse=.18;tone(610,.055,'triangle');for(let i=0;i<4;i++)particles.push({x:bird.x-10,y:bird.y+5,vx:rand(-95,-25),vy:rand(10,80),life:.35,max:.35,size:rand(2,4)})}
+function pause(){if(state==='playing'){state='paused';cancelAnimationFrame(raf);overlay('FLIGHT PAUSED','Catch your breath. Your run is safe right here.','RESUME','ARCADE LAB · PAUSE')}else if(state==='paused'){state='playing';hideOverlay();last=0;raf=requestAnimationFrame(loop)}}
+function end(){if(state!=='playing')return;state='over';cancelAnimationFrame(raf);shake=.24;tone(145,.25,'sawtooth');const medal=score>=30?'Gold':score>=20?'Silver':score>=10?'Bronze':'no medal yet';overlay('FLIGHT OVER',`You passed ${score} gate${score===1?'':'s'}. ${score>0?'You earned '+medal+'. ':''}${score>=best?'Personal best!':'One more run?'}`,'FLY AGAIN','RUN COMPLETE')}
+function hitCircleRect(cx,cy,r,x,y,w,h){const nx=Math.max(x,Math.min(cx,x+w)),ny=Math.max(y,Math.min(cy,y+h)),dx=cx-nx,dy=cy-ny;return dx*dx+dy*dy<r*r}
+function collide(){if(bird.y-bird.r<0||bird.y+bird.r>GROUND)return true;for(const p of pipes){const topH=p.center-p.gap/2,bottomY=p.center+p.gap/2;if(hitCircleRect(bird.x,bird.y,bird.r,p.x,0,PIPE_W,topH)||hitCircleRect(bird.x,bird.y,bird.r,p.x,bottomY,PIPE_W,GROUND-bottomY))return true}return false}
+function update(dt){const speed=178+Math.min(75,score*2.1);world+=speed*dt;bird.vy+=1120*dt;bird.y+=bird.vy*dt;bird.angle=Math.min(.95,Math.max(-.55,bird.vy/520));flapPulse=Math.max(0,flapPulse-dt);
+for(const p of pipes){p.x-=speed*dt;if(!p.scored&&p.x+PIPE_W<bird.x){p.scored=true;score++;tone(790+Math.min(score,15)*17,.08,'sine');for(let i=0;i<12;i++){const a=rand(0,Math.PI*2);particles.push({x:bird.x,y:bird.y,vx:Math.cos(a)*rand(35,115),vy:Math.sin(a)*rand(35,115),life:.5,max:.5,size:rand(2,4)})}if(score>best){best=score;try{localStorage.setItem('arcadeLab.skyHopper.best',String(best))}catch(_){}}updateStats()}}
+if(pipes[0].x+PIPE_W<-4){pipes.shift();pipes.push(makePipe(pipes[pipes.length-1].x+205))}
+for(const p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt}particles=particles.filter(p=>p.life>0);
+if(collide()){end();return}shake=Math.max(0,shake-dt)}
+function roundedRect(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r)}
+function draw(){ctx.save();ctx.clearRect(0,0,W,H);if(shake>0)ctx.translate(rand(-3,3),rand(-2,2));
+const sky=ctx.createLinearGradient(0,0,0,GROUND);sky.addColorStop(0,'#65c9e9');sky.addColorStop(.68,'#b5eddf');sky.addColorStop(1,'#e5f4c2');ctx.fillStyle=sky;ctx.fillRect(0,0,W,GROUND);
+// distant sun and layered hills
+ctx.fillStyle='#fff4bd99';ctx.beginPath();ctx.arc(326,112,43,0,Math.PI*2);ctx.fill();
+for(let layer=0;layer<2;layer++){ctx.fillStyle=layer?'#6ab99b':'#86cda8';ctx.beginPath();ctx.moveTo(0,GROUND);for(let x=0;x<=W+20;x+=20){const y=420+layer*48+Math.sin((x+world*(layer?.13:.22))/95)*22+Math.sin(x/47)*9;ctx.lineTo(x,y)}ctx.lineTo(W,GROUND);ctx.closePath();ctx.fill()}
+for(let i=0;i<5;i++){const x=((i*112-world*.18)%(W+150)+W+150)%(W+150)-60,y=95+(i%3)*62;ctx.fillStyle='#ffffff9c';ctx.beginPath();ctx.ellipse(x,y,24,8,0,0,Math.PI*2);ctx.ellipse(x+17,y-5,18,10,0,0,Math.PI*2);ctx.ellipse(x+34,y,23,8,0,0,Math.PI*2);ctx.fill()}
+// pipes
+for(const p of pipes){const topH=p.center-p.gap/2,bottomY=p.center+p.gap/2;const grad=ctx.createLinearGradient(p.x,0,p.x+PIPE_W,0);grad.addColorStop(0,'#238e70');grad.addColorStop(.22,'#63d89b');grad.addColorStop(.7,'#39b77e');grad.addColorStop(1,'#19785f');ctx.fillStyle=grad;ctx.strokeStyle='#145d52';ctx.lineWidth=3;
+roundedRect(p.x,0,PIPE_W,topH,5);ctx.fill();ctx.stroke();roundedRect(p.x-5,topH-22,PIPE_W+10,22,5);ctx.fill();ctx.stroke();roundedRect(p.x,bottomY,PIPE_W,GROUND-bottomY,5);ctx.fill();ctx.stroke();roundedRect(p.x-5,bottomY,PIPE_W+10,22,5);ctx.fill();ctx.stroke();ctx.fillStyle='#ffffff36';ctx.fillRect(p.x+10,0,6,Math.max(0,topH-24));ctx.fillRect(p.x+10,bottomY+24,6,GROUND-bottomY-24)}
+// ground strip and moving tufts
+ctx.fillStyle='#d6b76e';ctx.fillRect(0,GROUND,W,H-GROUND);ctx.fillStyle='#7acb68';ctx.fillRect(0,GROUND,W,12);ctx.fillStyle='#4a9e59';for(let x=-20;x<W+20;x+=22){const xx=((x-world*.7)%22+22)%22;ctx.fillRect(xx,GROUND+14,11,4)}ctx.fillStyle='#b08b55';for(let x=-25;x<W+25;x+=35){const xx=((x-world*.7)%35+35)%35;ctx.fillRect(xx,GROUND+31,14,5)}
+// particles
+for(const p of particles){ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle='#fff4a6';ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;
+// bird
+ctx.save();ctx.translate(bird.x,bird.y);ctx.rotate(bird.angle);ctx.shadowColor='#9a5c22';ctx.shadowBlur=12;ctx.fillStyle='#ffcb55';ctx.strokeStyle='#a66b32';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(0,0,18,14,0,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.shadowBlur=0;ctx.fillStyle='#f5a83c';ctx.beginPath();ctx.ellipse(-5,flapPulse>0?5:7,10,6,flapPulse>0?-.7:.25,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(8,-5,5.2,0,Math.PI*2);ctx.fill();ctx.fillStyle='#182536';ctx.beginPath();ctx.arc(10,-5,2.4,0,Math.PI*2);ctx.fill();ctx.fillStyle='#f47b42';ctx.beginPath();ctx.moveTo(15,1);ctx.lineTo(27,4);ctx.lineTo(15,8);ctx.closePath();ctx.fill();ctx.restore();
+ctx.restore()}
+function loop(t){if(state!=='playing')return;if(!last)last=t;const dt=Math.min((t-last)/1000,.035);last=t;update(dt);draw();if(state==='playing')raf=requestAnimationFrame(loop)}
+function act(){if(state==='playing')flap();else if(state==='ready')start()}
+stage.addEventListener('pointerdown',e=>{e.preventDefault();act()});
+document.addEventListener('keydown',e=>{if([' ','arrowup','w'].includes(e.key.toLowerCase())){e.preventDefault();act()}else if(e.key==='Escape'&&(state==='playing'||state==='paused'))pause()});
+$('start').addEventListener('click',()=>{if(state==='paused'){state='playing';hideOverlay();last=0;raf=requestAnimationFrame(loop)}else start()});
+$('pause').addEventListener('click',pause);$('restart').addEventListener('click',start);
+$('sound').addEventListener('click',()=>{soundOn=!soundOn;$('sound').textContent='♫ SOUND: '+(soundOn?'ON':'OFF');if(soundOn)tone(650,.06)});
+window.addEventListener('resize',resize);document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='playing')pause()});
+resize();reset();
+})();</script></body></html>
