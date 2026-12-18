@@ -4,22 +4,30 @@ A growing collection of polished, free-to-play browser games — built for quick
 
 ## Play
 
-- **[Sky Hopper](./games/sky-hopper/)** — A one-touch endless flight challenge with tap, click and keyboard controls, increasing difficulty, medals and a local best score.
-
-- **[Ping Pong](./games/ping-pong/)** — Fast-rally table tennis for 2 local players or 1 player vs CPU, with drag and keyboard controls.
-- **[Air Hockey](./games/air-hockey/)** — Play solo against the CPU or challenge a friend on the same device.
-- **[Neon Snake](./games/neon-snake/)** — A neon-styled single-player Snake game with difficulty settings and touch controls.
-- **[Brick Breaker](./games/brick-breaker/)** — A classic paddle-and-ball arcade game with multi-level brick patterns and power-ups.
+### Arcade
+- **[Sky Hopper](./games/sky-hopper/)** — One-touch endless flight challenge with tap, click and keyboard controls, rising difficulty, medals and a local best score.
+- **[Neon Snake](./games/neon-snake/)** — A neon-styled Snake game with three difficulty settings and swipe/touch controls.
+- **[Brick Breaker](./games/brick-breaker/)** — Multi-level paddle-and-ball arcade action with brick patterns and power-ups.
 - **[Space Invaders](./games/space-invaders/)** — Defend the galaxy in a wave-based space shooter with touch and keyboard controls.
-- **[Connect Four](./games/connect-four/)** — A classic strategy game for two local players or a solo match against the computer.
 
+### Think & Strategy
+- **[2048](./games/2048/)** — Slide and merge matching tiles, with undo and best-score tracking.
+- **[Word Quest](./games/word-quest/)** — Crack a hidden five-letter English word in six tries, with daily and practice modes.
+- **[Minesweeper](./games/minesweeper/)** — Reveal safe tiles, read number clues and flag mines across three difficulties.
+- **[Memory Match](./games/memory-match/)** — Flip cards, remember their places and match every pair across three difficulties.
+- **[Connect Four](./games/connect-four/)** — Connect four discs against a friend or the computer.
 - **[Tic Tac Toe](./games/tic-tac-toe/)** — A quick X/O duel with same-device multiplayer and three CPU difficulty levels.
 
+### Sports
+- **[Air Hockey](./games/air-hockey/)** — Play solo against the CPU or challenge a friend on the same device.
+- **[Ping Pong](./games/ping-pong/)** — Fast-rally table tennis for two local players or one player vs CPU.
 - **[Penalty Shootout](./games/penalty-shootout/)** — Aim, charge your shot and defend the goal in a CPU or local two-player shootout.
 
-The homepage includes quick category filters for arcade, strategy and sports games. Personal-best highlights are shown for supported titles using local device storage.\n\n## Collection direction
+The homepage includes quick category filters. Supported titles show personal-best highlights using local device storage.
 
-Arcade Lab is growing into a mobile-first, same-device mini-game collection. The long-term categories, planned games and release-quality checklist are tracked in [GAME-ROADMAP.md](./GAME-ROADMAP.md).
+## Collection direction
+
+Arcade Lab is a mobile-first, same-device mini-game collection. The long-term categories, planned games and release-quality checklist are tracked in [GAME-ROADMAP.md](./GAME-ROADMAP.md).
 
 ## Project goals
 
@@ -32,7 +40,7 @@ Arcade Lab is growing into a mobile-first, same-device mini-game collection. The
 
 ## Run locally
 
-Open index.html in a modern browser, or serve this folder with any static web server.
+Open `index.html` in a modern browser, or serve this folder with any static web server.
 
 ## Deploy with GitHub Pages
 
