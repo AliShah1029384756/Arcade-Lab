@@ -21,6 +21,7 @@ A growing collection of polished, free-to-play browser games — built for quick
 - **[Tic Tac Toe](./games/tic-tac-toe/)** — A quick X/O duel with same-device multiplayer and three CPU difficulty levels.
 
 ### Sports
+- **[Sumo Showdown](./games/sumo/)** — Physics-powered ring-out duel for two local players or one player vs CPU.
 - **[Air Hockey](./games/air-hockey/)** — Play solo against the CPU or challenge a friend on the same device.
 - **[Ping Pong](./games/ping-pong/)** — Fast-rally table tennis for two local players or one player vs CPU.
 - **[Penalty Shootout](./games/penalty-shootout/)** — Aim, charge your shot and defend the goal in a CPU or local two-player shootout.
