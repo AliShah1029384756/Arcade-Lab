@@ -11,6 +11,7 @@ Arcade Lab uses the **Modern Arcade × Creative Lab** identity: energetic, curio
 - **[Air Hockey](./games/air-hockey/)** — Play solo against the CPU or challenge a friend on the same device.\n- **[Neon Snake](./games/neon-snake/)** — A neon-styled single-player Snake game with difficulty settings and touch controls.
 - **[Brick Breaker](./games/brick-breaker/)** — A classic paddle-and-ball arcade game with multi-level brick patterns and power-ups.
 - **[Space Invaders](./games/space-invaders/)** — Defend the galaxy in a wave-based space shooter with touch and keyboard controls.
+- **[Connect Four](./games/connect-four/)** — A classic strategy game for two local players or a solo match against the computer.
 
 ## Project goals
 
