@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08131f">
+<meta name="description" content="Arcade Lab — free, polished browser games. Pick a game and play instantly.">
+<title>Arcade Lab — Play Something Good</title>
+<style>
+:root{color-scheme:dark;--bg:#08131f;--panel:#101f2e;--line:#263b4c;--muted:#9aabba;--mint:#65ead7;--violet:#b9a4ff}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 80% -15%,#234153 0,transparent 42%),radial-gradient(ellipse at 0% 40%,#182b43 0,transparent 38%),var(--bg);color:#f3f7fb;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}.wrap{width:min(1080px,calc(100% - 36px));margin:auto}
+header{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#77f5df,#29a99f);color:#08242a;font-size:23px;font-weight:900}.brand strong{display:block;letter-spacing:.15em;font-size:13px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.12em;margin-top:3px}.status{border:1px solid #315064;border-radius:99px;padding:8px 12px;color:#b6c9d6;font-size:10px;letter-spacing:.12em}
+.hero{padding:76px 0 48px;max-width:760px}.eyebrow{color:var(--mint);font-size:11px;font-weight:800;letter-spacing:.22em}.hero h1{font-size:clamp(46px,8vw,82px);letter-spacing:-.065em;line-height:.98;margin:17px 0}.hero h1 span{color:var(--mint)}.hero p{max-width:560px;color:#a9bac8;font-size:16px;line-height:1.7;margin:0}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:20px 0 17px}.section-head h2{font-size:22px;letter-spacing:-.03em;margin:0}.section-head p{font-size:12px;color:var(--muted);margin:5px 0 0}
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.game{position:relative;overflow:hidden;min-height:310px;border:1px solid var(--line);border-radius:23px;background:linear-gradient(145deg,#142b3a,#0c1a28);padding:22px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .2s,border-color .2s}.game:hover{transform:translateY(-4px);border-color:#5bdccf88}.game.featured{background:radial-gradient(ellipse at 80% 25%,#1c6570 0,transparent 48%),linear-gradient(145deg,#153441,#0d1b29)}.game-art{height:125px;display:grid;place-items:center;font-size:76px;filter:drop-shadow(0 12px 22px #0006)}.game h3{font-size:24px;letter-spacing:-.04em;margin:8px 0 6px}.game p{color:#aabac6;font-size:12px;line-height:1.6;margin:0;max-width:390px}.meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px}.tag{border:1px solid #ffffff24;border-radius:99px;padding:7px 10px;font-size:9px;letter-spacing:.12em;color:#c4d4de}.play{font-size:12px;font-weight:800;color:var(--mint)}.soon{color:#c4b6ff}
+.note{margin:42px 0 60px;padding:19px 21px;border-left:2px solid var(--violet);background:#b9a4ff0b;color:#aebdca;font-size:12px;line-height:1.7}.note strong{color:#e8e1ff}footer{border-top:1px solid #ffffff12;padding:22px 0 30px;color:#718596;font-size:10px;letter-spacing:.1em;display:flex;justify-content:space-between;gap:12px}
+@media(max-width:650px){.wrap{width:min(100% - 24px,520px)}header{height:68px}.status{font-size:9px;padding:7px 9px}.hero{padding:55px 0 35px}.hero p{font-size:14px}.games{grid-template-columns:1fr}.game{min-height:275px;padding:19px}.game-art{height:100px;font-size:65px}.section-head{align-items:start;flex-direction:column;gap:5px}footer{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a class="brand" href="./"><div class="logo">✦</div><div><strong>ARCADE LAB</strong><small>SMALL GAMES · BIG FUN</small></div></a><div class="status">FREE · INSTANT PLAY</div></header>
+<main>
+<section class="hero"><div class="eyebrow">WELCOME TO THE PLAYGROUND</div><h1>Find your next<br><span>little obsession.</span></h1><p>A growing collection of browser games made for quick breaks, friendly rivalries, and the simple joy of play. No downloads. No accounts. Just press play.</p></section>
+<section><div class="section-head"><div><h2>The game shelf</h2><p>Pick a game and jump straight in.</p></div></div>
+<div class="games">
+<a class="game featured" href="./games/air-hockey/"><div class="game-art" aria-hidden="true">🏒</div><div><div class="eyebrow">GAME 001 · READY TO PLAY</div><h3>Air Hockey</h3><p>Quick reflexes, satisfying hits. Take on the CPU or challenge a friend on the same device.</p><div class="meta"><span class="tag">1–2 PLAYERS</span><span class="play">PLAY NOW ↗</span></div></div></a>
+<article class="game"><div class="game-art" aria-hidden="true">🕹️</div><div><div class="eyebrow soon">IN THE WORKSHOP</div><h3>More games are coming</h3><p>Arcade classics, quick challenges, puzzles, and local multiplayer experiments will find a home here.</p><div class="meta"><span class="tag">THE LAB IS GROWING</span><span class="play soon">COMING SOON</span></div></div></article>
+</div></section>
+<div class="note"><strong>Made to be played.</strong><br>Every game is designed to work right in your browser, with mobile-friendly controls and no unnecessary sign-ups.</div>
+</main>
+<footer><span>ARCADE LAB · PLAY TESTS & FINISHED GAMES</span><span>BUILT FOR THE BROWSER</span></footer>
+</div>
+</body>
+</html>
