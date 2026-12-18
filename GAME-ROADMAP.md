@@ -31,6 +31,7 @@ Arcade Lab is a mobile-first, same-device party and mini-game collection inspire
 | Sudoku | Added; browser QA pending | 1 |
 | Sliding Puzzle | Added; browser QA pending | 1 |
 | Sumo Showdown | Added; browser QA pending | 1–2 |
+| Sling Puck | Added; browser QA pending | 1–2 |
 
 ## Planned collection
 
@@ -46,7 +47,7 @@ Arcade Lab is a mobile-first, same-device party and mini-game collection inspire
 - Throw (timing-based target challenge)
 
 ### 2. Sports & Physics
-- Sling Puck
+- Sling Puck ✓
 - Pool / Mini Billiards
 - Mini Golf
 - Golf (side-view precision)
@@ -97,8 +98,8 @@ Arcade Lab is a mobile-first, same-device party and mini-game collection inspire
 3. **Penalty Shootout** — asymmetric shooter/goalkeeper controls. ✓
 4. **Sumo Showdown** — charge-and-release physics ring-out duel. ✓
 5. **Reflex Race** — next Quick Duel title.
-6. **Sling Puck** — tactile drag-and-release physics.
-7. **Pool** — deeper physics and turn-taking.
+6. **Sling Puck** — tactile drag-and-release physics. ✓
+7. **Pool** — deeper physics and turn-taking (next).
 8. Continue through the remaining groups, keeping the original sequence and release-quality checklist.
 
 ## Release checklist
