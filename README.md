@@ -4,6 +4,8 @@ A growing collection of polished, free-to-play browser games — built for quick
 
 ## Play
 
+- **[Sky Hopper](./games/sky-hopper/)** — A one-touch endless flight challenge with tap, click and keyboard controls, increasing difficulty, medals and a local best score.
+
 - **[Ping Pong](./games/ping-pong/)** — Fast-rally table tennis for 2 local players or 1 player vs CPU, with drag and keyboard controls.
 - **[Air Hockey](./games/air-hockey/)** — Play solo against the CPU or challenge a friend on the same device.
 - **[Neon Snake](./games/neon-snake/)** — A neon-styled single-player Snake game with difficulty settings and touch controls.
