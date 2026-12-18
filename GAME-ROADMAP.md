@@ -19,9 +19,9 @@ Arcade Lab is growing into a mobile-first, same-device party and mini-game colle
 | Neon Snake | Existing playable release | 1 |
 | Brick Breaker | Existing playable release | 1 |
 | Space Invaders | Existing playable release | 1 |
-| Connect Four | Existing playable release; AI and UX upgrades in progress | 1–2 |
+| Connect Four | Existing playable release; AI and UX upgrades in progress | 1–2 |\n| Sudoku | Added; browser QA pending | 1 |
 
-## Planned collection
+## Recent additions\n\n- **Sudoku** — 9×9 number-placement puzzle with Easy, Medium and Hard modes, pencil notes, hints, mistake limit, timer and mobile number pad.\n\n## Planned collection
 
 ### 1. Quick Duel — short, competitive rounds
 - Ping Pong
