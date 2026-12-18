@@ -64,7 +64,7 @@ ctx.save();ctx.translate(bird.x,bird.y);ctx.rotate(bird.angle);ctx.shadowColor='
 ctx.restore()}
 function loop(t){if(state!=='playing')return;if(!last)last=t;const dt=Math.min((t-last)/1000,.035);last=t;update(dt);draw();if(state==='playing')raf=requestAnimationFrame(loop)}
 function act(){if(state==='playing')flap();else if(state==='ready')start()}
-stage.addEventListener('pointerdown',e=>{e.preventDefault();act()});
+stage.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;e.preventDefault();act()});
 document.addEventListener('keydown',e=>{if([' ','arrowup','w'].includes(e.key.toLowerCase())){e.preventDefault();act()}else if(e.key==='Escape'&&(state==='playing'||state==='paused'))pause()});
 $('start').addEventListener('click',()=>{if(state==='paused'){state='playing';hideOverlay();last=0;raf=requestAnimationFrame(loop)}else start()});
 $('pause').addEventListener('click',pause);$('restart').addEventListener('click',start);
