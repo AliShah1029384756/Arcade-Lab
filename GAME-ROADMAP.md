@@ -32,8 +32,21 @@ Arcade Lab is a mobile-first, same-device party and mini-game collection inspire
 | Sliding Puzzle | Added; browser QA pending | 1 |
 | Sumo Showdown | Added; browser QA pending | 1–2 |
 | Sling Puck | Added; browser QA pending | 1–2 |
+| Traffic Racer | Added; browser QA pending | 1 |
 
 ## Planned collection
+
+### 0. Endless & Nokia-inspired Classics
+- Traffic Racer ✓ — endless highway driving, traffic dodging, overtakes and nitro.
+- Bounce-style Adventure — bouncing-ball platform adventure.
+- Space Impact-style Shooter — mobile-friendly space combat and enemy waves.
+- Pixel Jumper — endless vertical platform jumping.
+- Neon Maze — maze exploration, collectibles and timed challenges.
+- Snake Evolution — expanded survival/progression variant of the classic.
+- Car Parking — precision driving and parking challenges.
+- Bike Racing — traffic and stunt-focused riding.
+- Pinball — score-chasing physics arcade.
+
 
 ### 1. Quick Duel
 - Ping Pong ✓
@@ -100,7 +113,7 @@ Arcade Lab is a mobile-first, same-device party and mini-game collection inspire
 5. **Reflex Race** — next Quick Duel title.
 6. **Sling Puck** — tactile drag-and-release physics. ✓
 7. **Pool** — deeper physics and turn-taking (next).
-8. Continue through the remaining groups, keeping the original sequence and release-quality checklist.
+8. Expand into Endless & Nokia-inspired Classics, beginning with Traffic Racer; then continue the original sports, duel and strategy sequence, including Pool.
 
 ## Release checklist
 
