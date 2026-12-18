@@ -13,7 +13,7 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;pa
 .hud{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:12px 0}.stat{background:#111a2b;border:1px solid #293953;border-radius:13px;padding:10px 12px;text-align:center}.stat span{display:block;color:var(--muted);font-size:9px;letter-spacing:.13em;text-transform:uppercase}.stat b{display:block;font-size:19px;margin-top:3px;font-variant-numeric:tabular-nums}
 .game-frame{position:relative;border:1px solid #33435e;border-radius:19px;overflow:hidden;background:#090f1e;box-shadow:0 20px 70px #0008;touch-action:pan-y}.game-frame canvas{display:block;width:100%;height:auto;aspect-ratio:8/5;touch-action:none}.overlay{position:absolute;inset:0;display:grid;place-items:center;padding:20px;background:#080b16c9;backdrop-filter:blur(7px);text-align:center}.overlay[hidden]{display:none}.panel{width:min(360px,100%);padding:24px 20px;border:1px solid #52617d80;border-radius:18px;background:linear-gradient(145deg,#19253a,#101827);box-shadow:0 18px 55px #0008}.panel .big{font-size:36px}.panel h2{font-family:"Barlow Condensed",Impact,sans-serif;font-size:34px;margin:8px 0}.panel p{color:#b4c0d2;font-size:12px;line-height:1.6;margin:0 0 17px}.actions{display:flex;justify-content:center;flex-wrap:wrap;gap:9px}.btn{border:0;border-radius:99px;padding:12px 19px;font-weight:800;font-size:12px;cursor:pointer;background:var(--lime);color:#10170a}.btn.secondary{background:#26344c;color:#f5f7ff;border:1px solid #52617d}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0}.toolbar p{font-size:11px;color:var(--muted);margin:0}.tools{display:flex;gap:8px}.tool{border:1px solid #34435c;background:#111a2b;color:#eaf0ff;border-radius:99px;padding:9px 12px;font-size:11px;cursor:pointer}
 .help{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;color:#8998b2;font-size:10px;margin:12px 0 0}.help span{display:flex;align-items:center;gap:6px}.dot{width:7px;height:7px;border-radius:50%;display:inline-block}
-@media(max-width:520px){.shell{width:calc(100% - 20px);padding-top:12px}.intro{padding-top:10px}.hud{gap:6px}.stat{padding:8px 4px}.stat b{font-size:17px}.stat span{font-size:8px}.toolbar{align-items:flex-start}.toolbar p{max-width:58%;line-height:1.5}.game-frame{border-radius:13px}.panel{padding:20px 14px}.help{gap:10px}}
+@media(max-width:520px){.shell{width:calc(100% - 20px);padding-top:12px}.intro{padding-top:10px}.hud{gap:6px}.stat{padding:8px 4px}.stat b{font-size:17px}.stat span{font-size:8px}.toolbar{align-items:flex-start}.toolbar p{max-width:58%;line-height:1.5}.game-frame{border-radius:13px}.game-frame canvas{aspect-ratio:8/10}.panel{padding:20px 14px}.help{gap:10px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style></head>
 <body><div class="shell">
@@ -30,7 +30,8 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;pa
 'use strict';
 const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
 const $=id=>document.getElementById(id);
-const W=800,H=500, paddle={x:340,y:458,w:120,h:13,speed:9}, balls=[], bricks=[], drops=[];
+const W=800;let H=500;const paddle={x:340,y:458,w:120,h:13,speed:9}, balls=[], bricks=[], drops=[];
+function resizeBoard(){const portrait=window.matchMedia('(max-width: 650px)').matches;H=portrait?1000:500;canvas.height=H;paddle.y=H-42;if(balls.length){for(const b of balls){if(b.stuck){b.x=paddle.x+paddle.w/2;b.y=paddle.y-12;}}}draw();}
 let score=0,lives=3,level=1,best=0,running=false,started=false,paused=false,over=false,sound=true,audio=null,last=0,raf=0,keys={left:false,right:false},wideUntil=0,slowUntil=0,shake=0;
 try{best=Number(localStorage.getItem('arcade-brick-best'))||0}catch{} $('best').textContent=best;
 const colors=['#ffb36b','#ff7f9c','#a78bfa','#51e7e0','#c6ff4d'];
@@ -78,6 +79,8 @@ canvas.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')
 window.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight',' ','a','A','d','D'].includes(e.key))e.preventDefault();if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A')keys.left=true;if(e.key==='ArrowRight'||e.key==='d'||e.key==='D')keys.right=true;if(e.code==='Space'){if(!started)start();else if(paused)pause();else if(running&&balls.some(b=>b.stuck))launch();else pause()}});
 window.addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A')keys.left=false;if(e.key==='ArrowRight'||e.key==='d'||e.key==='D')keys.right=false});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)pause()});
+window.addEventListener('resize',resizeBoard);
+resizeBoard();
 makeBricks();resetBall();balls[0].stuck=true;draw();hud();
 })();
 </script></body></html>
