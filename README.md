@@ -21,6 +21,7 @@ A growing collection of polished, free-to-play browser games — built for quick
 - **[Tic Tac Toe](./games/tic-tac-toe/)** — A quick X/O duel with same-device multiplayer and three CPU difficulty levels.
 
 ### Sports
+- **[Sling Puck](./games/sling-puck/)** — Flick-based physics duel; score through the opponent's goal in local multiplayer or against the CPU.
 - **[Reflex Race](./games/reflex-race/)** — Reaction-time duel with false starts, first-to-three scoring and CPU or local two-player mode.
 - **[Sumo Showdown](./games/sumo/)** — Physics-powered ring-out duel for two local players or one player vs CPU.
 - **[Air Hockey](./games/air-hockey/)** — Play solo against the CPU or challenge a friend on the same device.
