@@ -1,36 +1,40 @@
 # Arcade Lab 🎮
 
-A growing collection of polished, free-to-play browser games — built for quick fun, friendly competition, and learning game development.
-
-## Brand identity
-
-Arcade Lab uses the **Modern Arcade × Creative Lab** identity: energetic, curious, polished and welcoming. Its signature Play Portal mark, colour palette, typography and UI principles are documented in [`BRAND-GUIDELINES.md`](./BRAND-GUIDELINES.md). The official logo files live in [`assets/brand/`](./assets/brand/).
+A growing collection of polished, free-to-play browser games — built for quick fun, friendly competition and the joy of play.
 
 ## Play
 
-- **[Air Hockey](./games/air-hockey/)** — Play solo against the CPU or challenge a friend on the same device.\n- **[Neon Snake](./games/neon-snake/)** — A neon-styled single-player Snake game with difficulty settings and touch controls.
+- **[Ping Pong](./games/ping-pong/)** — Fast-rally table tennis for 2 local players or 1 player vs CPU, with drag and keyboard controls.
+- **[Air Hockey](./games/air-hockey/)** — Play solo against the CPU or challenge a friend on the same device.
+- **[Neon Snake](./games/neon-snake/)** — A neon-styled single-player Snake game with difficulty settings and touch controls.
 - **[Brick Breaker](./games/brick-breaker/)** — A classic paddle-and-ball arcade game with multi-level brick patterns and power-ups.
 - **[Space Invaders](./games/space-invaders/)** — Defend the galaxy in a wave-based space shooter with touch and keyboard controls.
 - **[Connect Four](./games/connect-four/)** — A classic strategy game for two local players or a solo match against the computer.
 
+## Collection direction
+
+Arcade Lab is growing into a mobile-first, same-device mini-game collection. The long-term categories, planned games and release-quality checklist are tracked in [GAME-ROADMAP.md](./GAME-ROADMAP.md).
+
 ## Project goals
 
 - Mobile-first, responsive games that run directly in the browser.
+- Local multiplayer wherever the game design supports it.
 - No accounts, downloads, or unnecessary setup.
 - Thoughtful controls, fair gameplay, clear feedback, and accessible UI.
 - Small, focused game projects with their own code and documentation.
+- Quality over quantity: test each game before marking it ready.
 
 ## Run locally
 
-Open `index.html` in a modern browser, or serve this folder with any static web server.
+Open index.html in a modern browser, or serve this folder with any static web server.
 
 ## Deploy with GitHub Pages
 
 In the repository, open **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/(root)**, then save.
 
-The site will be published at:
+The site is published at:
 
-`https://alishah1029384756.github.io/Arcade-Lab/`
+https://alishah1029384756.github.io/Arcade-Lab/
 
 ## Built with
 
