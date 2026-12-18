@@ -2,6 +2,10 @@
 
 A growing collection of polished, free-to-play browser games — built for quick fun, friendly competition, and learning game development.
 
+## Brand identity
+
+Arcade Lab uses the **Modern Arcade × Creative Lab** identity: energetic, curious, polished and welcoming. Its signature Play Portal mark, colour palette, typography and UI principles are documented in [`BRAND-GUIDELINES.md`](./BRAND-GUIDELINES.md). The official logo files live in [`assets/brand/`](./assets/brand/).
+
 ## Play
 
 - **[Air Hockey](./games/air-hockey/)** — Play solo against the CPU or challenge a friend on the same device.
