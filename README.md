@@ -5,6 +5,7 @@ A growing collection of polished, free-to-play browser games — built for quick
 ## Play
 
 ### Arcade
+- **[Traffic Racer](./games/traffic-racer/)** — Endless highway driving: dodge traffic, overtake rivals, use nitro and chase your longest distance.
 - **[Sky Hopper](./games/sky-hopper/)** — One-touch endless flight challenge with tap, click and keyboard controls, rising difficulty, medals and a local best score.
 - **[Neon Snake](./games/neon-snake/)** — A neon-styled Snake game with three difficulty settings and swipe/touch controls.
 - **[Brick Breaker](./games/brick-breaker/)** — Multi-level paddle-and-ball arcade action with brick patterns and power-ups.
