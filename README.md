@@ -13,6 +13,8 @@ A growing collection of polished, free-to-play browser games — built for quick
 
 - **[Tic Tac Toe](./games/tic-tac-toe/)** — A quick X/O duel with same-device multiplayer and three CPU difficulty levels.
 
+- **[Penalty Shootout](./games/penalty-shootout/)** — Aim, charge your shot and defend the goal in a CPU or local two-player shootout.
+
 ## Collection direction
 
 Arcade Lab is growing into a mobile-first, same-device mini-game collection. The long-term categories, planned games and release-quality checklist are tracked in [GAME-ROADMAP.md](./GAME-ROADMAP.md).
