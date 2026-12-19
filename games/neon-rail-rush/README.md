@@ -6,7 +6,7 @@ A standalone, mobile-first endless runner for Arcade Lab.
 - Switch between the three rail lanes to avoid trains.
 - Jump over low barriers.
 - Slide under overhead signs.
-- Collect coins and occasional magnet power-ups.
+- Collect coins and grab magnet power-ups that attract nearby coins for seven seconds.
 - Survive as the pace gradually increases and beat your best distance.
 
 ## Controls
@@ -16,7 +16,9 @@ A standalone, mobile-first endless runner for Arcade Lab.
 
 ## Game systems
 - Endless obstacle and coin spawning with changing lane combinations.
-- Separate jump and slide timing windows.
+- Smooth lane transitions, jump arcs and separate jump/slide timing windows.
+- Seven-second coin magnet with an on-screen power-up indicator.
+- Animated runner legs and a richer neon rail-city backdrop.
 - Distance, coin count and locally saved best distance.
 - Synthesized sound effects with a sound toggle.
 - Responsive canvas rendering and visibility auto-pause.
