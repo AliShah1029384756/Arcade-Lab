@@ -5,6 +5,7 @@ A growing collection of polished, free-to-play browser games — built for quick
 ## Play
 
 ### Arcade
+- **[Space Impact](./games/space-impact/)** — Nokia-inspired side-scrolling space shooter with escalating enemy waves, heavy ships, energy pickups and mobile fire controls.
 - **[Bounce Quest](./games/bounce-quest/)** — Nokia-inspired bouncing-ball platform adventure with three routes, collectible stars, hazards and a local best time.
 - **[Traffic Racer](./games/traffic-racer/)** — Endless highway driving: dodge traffic, overtake rivals, use nitro and chase your longest distance.
 - **[Sky Hopper](./games/sky-hopper/)** — One-touch endless flight challenge with tap, click and keyboard controls, rising difficulty, medals and a local best score.
