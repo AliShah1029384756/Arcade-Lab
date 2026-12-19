@@ -29,6 +29,7 @@ A standalone, mobile-first endless runner for Arcade Lab.
 - Safe-area spacing, portrait and landscape layouts, fullscreen support and swipe-cancel handling.
 - Animated runner legs and a richer neon rail-city backdrop.
 - Distance, coin count, lifetime coins, achievements and locally saved best distance.
+- Local top-five run leaderboard stored on the player's device.
 - Synthesized sound effects with a sound toggle.
 - Responsive canvas rendering and visibility auto-pause.
 
