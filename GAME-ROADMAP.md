@@ -37,6 +37,7 @@ Arcade Lab is a mobile-first, same-device party and mini-game collection inspire
 | Traffic Racer | Added; browser QA pending | 1 |
 | Rapid Roll | Added; browser QA pending | 1 |
 | Car Parking Challenge | Added; browser QA pending | 1 |
+| Neon Rail Rush | Added; browser QA pending | 1 |
 
 ## Planned collection
 
@@ -53,6 +54,7 @@ Arcade Lab is a mobile-first, same-device party and mini-game collection inspire
 - Neon Maze ✓
 - Snake Evolution — expanded survival/progression variant of the classic.
 - Car Parking ✓ — five precision parking courses with steering, reverse and obstacle avoidance.
+- Neon Rail Rush ✓ — three-lane endless runner with trains, jump/slide obstacles, coins and rising speed.
 - Bike Racing — traffic and stunt-focused riding.
 - Pinball — score-chasing physics arcade.
 
