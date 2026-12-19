@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10131b">
+<meta name="description" content="Rapid Roll — an endless retro arcade survival game. Roll, dodge hazards, collect sparks and beat your best run.">
+<title>Rapid Roll — Arcade Lab</title>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:dark;--bg:#10131b;--panel:#191f2b;--line:#343e50;--muted:#9ca9b9;--lime:#c9f36b;--cyan:#65e4d0;--pink:#ff7897}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 50% -20%,#344333 0,transparent 45%),var(--bg);color:#f4f6ed;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+body{padding:16px 12px 24px}.shell{width:min(100%,560px);margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 auto 14px}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}.mark{width:38px;height:38px;border-radius:12px;background:var(--lime);color:#17200c;display:grid;place-items:center;font-size:23px;font-weight:1000;box-shadow:0 5px 20px #c9f36b33}.brand b{display:block;font-size:12px;letter-spacing:.16em}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.12em;margin-top:3px}.back{color:#c4d0dc;text-decoration:none;font-size:11px;border:1px solid var(--line);border-radius:99px;padding:9px 12px}
+.intro{margin:12px 2px 14px}.eyebrow{font-size:10px;letter-spacing:.2em;color:var(--lime);font-weight:900}.intro h1{font-size:clamp(34px,8vw,48px);letter-spacing:-.065em;line-height:1;margin:8px 0}.intro p{margin:0;color:#aeb8c5;font-size:13px;line-height:1.6;max-width:480px}
+.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.stat{background:#1a202b;border:1px solid var(--line);border-radius:13px;padding:9px 11px;min-width:0}.stat span{display:block;color:#94a1b1;font-size:9px;letter-spacing:.13em;font-weight:800}.stat strong{display:block;font-size:20px;line-height:1.25;margin-top:3px;font-variant-numeric:tabular-nums}
+.stage{position:relative;border:1px solid #475345;border-radius:20px;overflow:hidden;background:#131c1c;box-shadow:0 22px 60px #0006;touch-action:none}.stage canvas{display:block;width:100%;height:auto;aspect-ratio:420/620;touch-action:none}.overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:22px;background:#080d12b8;backdrop-filter:blur(5px);text-align:center}.overlay[hidden]{display:none}.dialog{width:min(100%,310px);padding:22px 18px;border:1px solid #53604a;border-radius:18px;background:linear-gradient(145deg,#202a2b,#151d22);box-shadow:0 20px 60px #0008}.dialog .symbol{font-size:36px}.dialog h2{font-size:26px;letter-spacing:-.04em;margin:8px 0}.dialog p{font-size:12px;line-height:1.65;color:#b7c1c8;margin:0 0 16px}.primary{border:0;border-radius:12px;background:var(--lime);color:#17200c;padding:13px 20px;font-weight:950;letter-spacing:.08em;font-size:11px;cursor:pointer;width:100%;min-height:46px}.secondary{background:#27313a;color:#e6edf1;border:1px solid #48545f}.actions{display:flex;gap:8px;margin-top:9px}.actions button{flex:1}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.control{min-height:58px;border:1px solid #3d4a4d;border-radius:15px;background:linear-gradient(180deg,#252f35,#1a2229);color:#f3f6e9;font-size:13px;font-weight:900;letter-spacing:.08em;touch-action:none;user-select:none;-webkit-user-select:none}.control:active,.control.held{background:#384632;border-color:var(--lime);transform:translateY(1px)}.control small{display:block;color:#a9b6b6;font-size:9px;letter-spacing:.12em;margin-top:3px}
+.help{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}.tip{border:1px solid #303b46;background:#171e28;border-radius:13px;padding:11px 12px;color:#aeb9c5;font-size:10px;line-height:1.55}.tip b{color:#e9f0e6}.footer{display:flex;justify-content:space-between;gap:10px;margin-top:16px;color:#728091;font-size:9px;letter-spacing:.1em}
+@media(min-width:700px){body{padding-top:24px}.stage canvas{max-height:72vh;width:auto;max-width:100%;margin:auto}.stage{display:flex;justify-content:center}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top"><a class="brand" href="../../"><span class="mark">↘</span><span><b>ARCADE LAB</b><small>ENDLESS ARCADE SERIES</small></span></a><a class="back" href="../../">← GAME SHELF</a></header>
+<section class="intro"><div class="eyebrow">NOKIA-INSPIRED · ENDLESS SURVIVAL</div><h1>RAPID ROLL<span style="color:var(--lime)">.</span></h1><p>Keep the ball on the track, weave through broken tiles and dodge hazards. The deeper you roll, the faster it gets.</p></section>
+<section class="hud" aria-label="Game statistics"><div class="stat"><span>DISTANCE</span><strong id="score">0 m</strong></div><div class="stat"><span>SPARKS</span><strong id="coins">0</strong></div><div class="stat"><span>BEST RUN</span><strong id="best">0 m</strong></div></section>
+<div class="stage" id="stage">
+<canvas id="game" width="420" height="620" aria-label="Rapid Roll game area"></canvas>
+<div class="overlay" id="overlay"><div class="dialog"><div class="symbol">🟢</div><div class="eyebrow">READY WHEN YOU ARE</div><h2 id="overlayTitle">Stay on the roll.</h2><p id="overlayText">Steer left and right to stay on solid track. Avoid red hazards, collect glowing sparks and survive as long as you can.</p><button class="primary" id="start">START RUN</button><div class="actions"><button class="primary secondary" id="how">HOW TO PLAY</button></div></div></div>
+</div>
+<div class="controls" aria-label="Touch controls"><button class="control" id="left">◀ LEFT<small>STEER</small></button><button class="control" id="right">RIGHT ▶<small>STEER</small></button></div>
+<div class="actions"><button class="primary secondary" id="pause">Ⅱ PAUSE</button><button class="primary secondary" id="restart">↻ RESTART</button></div>
+<div class="help"><div class="tip"><b>Desktop</b><br>Use ← → or A / D to steer. You can also drag across the track.</div><div class="tip"><b>Mobile</b><br>Hold the large left and right buttons, or drag the ball side to side.</div></div>
+<footer class="footer"><span>ONE MORE RUN?</span><span>NO DOWNLOADS · LOCAL BEST SCORE</span></footer>
+</div>
+<script>
+(()=>{
+'use strict';
+const canvas=document.getElementById('game'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);
+const W=420,H=620,trackL=28,trackR=392,ballR=13,storeKey='arcadeLab.rapidRoll.best';
+let state='ready',last=0,elapsed=0,distance=0,sparks=0,best=0,speed=150,ball={x:210,y:465,vx:0},rows=[],particles=[],keys={},hold={left:false,right:false},drag=null,shake=0,flash=0;
+try{best=Number(localStorage.getItem(storeKey))||0}catch{}
+$('best').textContent=Math.floor(best)+' m';
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function rnd(a,b){return a+Math.random()*(b-a)}
+function makeRow(y,idx){
+ const gapCount=idx%7===4?2:1,gaps=[];
+ for(let n=0;n<gapCount;n++){let gx=rnd(trackL+22,trackR-68);if(gaps.some(g=>Math.abs(g-gx)<74))gx=trackR-94;gaps.push({x:gx,w:rnd(38,56)})}
+ const hazards=[];if(idx>3&&Math.random()<Math.min(.42,.13+distance/2600)){const safeX=rnd(trackL+25,trackR-25);hazards.push({x:safeX,type:Math.random()<.5?'spike':'bumper'})}
+ const coin= Math.random()<.72?{x:rnd(trackL+24,trackR-24),taken:false}:null;
+ return {y,gaps,hazards,coin,idx};
+}
+function reset(){
+ elapsed=0;distance=0;sparks=0;speed=150;ball={x:210,y:465,vx:0};rows=[];particles=[];keys={};hold={left:false,right:false};drag=null;shake=0;flash=0;
+ for(let i=0;i<13;i++)rows.push(makeRow(90+i*62,i));
+ updateHud();state='ready';draw();
+}
+function updateHud(){$('score').textContent=Math.floor(distance)+' m';$('coins').textContent=sparks;$('best').textContent=Math.floor(best)+' m'}
+function saveBest(){if(distance>best){best=distance;try{localStorage.setItem(storeKey,String(Math.floor(best)))}catch{}}updateHud()}
+function start(){if(state==='over'||state==='ready')reset();state='running';$('overlay').hidden=true;$('pause').textContent='Ⅱ PAUSE';last=performance.now();requestAnimationFrame(loop)}
+function pause(){if(state==='running'){state='paused';$('overlayTitle').textContent='Take a breather';$('overlayText').textContent='Your run is paused. Resume when you are ready.';$('start').textContent='RESUME RUN';$('how').textContent='RESTART';$('overlay').hidden=false;$('pause').textContent='▶ RESUME'}else if(state==='paused'){state='running';$('overlay').hidden=true;$('pause').textContent='Ⅱ PAUSE';last=performance.now();requestAnimationFrame(loop)}}
+function endRun(){if(state!=='running')return;state='over';saveBest();$('overlayTitle').textContent='Run over';$('overlayText').textContent='You rolled '+Math.floor(distance)+' metres and collected '+sparks+' sparks. Best run: '+Math.floor(best)+' m. Ready for another try?';$('start').textContent='ROLL AGAIN';$('how').textContent='HOW TO PLAY';$('overlay').hidden=false;beep(125,.22,'sawtooth')}
+function beep(freq,dur,type='sine'){try{const AC=window.AudioContext||window.webkitAudioContext;if(!window.ac)return;const o=window.ac.createOscillator(),g=window.ac.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(.045,window.ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,window.ac.currentTime+dur);o.connect(g);g.connect(window.ac.destination);o.start();o.stop(window.ac.currentTime+dur)}catch{}}
+function burst(x,y,color,n=8){for(let i=0;i<n;i++)particles.push({x,y,vx:rnd(-90,90),vy:rnd(-110,40),life:rnd(.25,.55),max:.55,color})}
+function update(dt){
+ elapsed+=dt;speed=Math.min(330,150+distance*.12);const steer=(keys.ArrowLeft||keys.a||keys.A||hold.left?-1:0)+(keys.ArrowRight||keys.d||keys.D||hold.right?1:0);
+ if(drag!==null){const target=clamp(drag,trackL+ballR,trackR-ballR);ball.vx+=(target-ball.x)*14*dt}else ball.vx+=steer*720*dt;
+ ball.vx*=Math.pow(.001,dt);ball.x+=ball.vx*dt;ball.x=clamp(ball.x,trackL+ballR,trackR-ballR);
+ const dy=speed*dt;distance+=dy/18;for(const r of rows){r.y-=dy;if(r.coin&&!r.coin.taken&&Math.abs(r.y-ball.y)<18&&Math.abs(r.coin.x-ball.x)<23){r.coin.taken=true;sparks++;burst(ball.x,ball.y,'#c9f36b',10);beep(740,.08);updateHud()}}
+ rows=rows.filter(r=>r.y>-30);while(rows.length<13){const lastRow=rows[rows.length-1];rows.push(makeRow(lastRow.y+62,lastRow.idx+1))}
+ const active=rows.find(r=>r.y>ball.y-7&&r.y<ball.y+7);
+ if(active){
+  if(active.gaps.some(g=>ball.x>g.x&&ball.x<g.x+g.w)){flash=.18;endRun();return}
+  for(const h of active.hazards){if(Math.abs(ball.x-h.x)<(h.type==='spike'?17:18)){flash=.22;endRun();return}}
+ }
+ for(const p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=180*dt;p.life-=dt}particles=particles.filter(p=>p.life>0);
+ shake=Math.max(0,shake-dt*20);flash=Math.max(0,flash-dt);
+ if(Math.floor(distance)%5===0)updateHud();
+}
+function roundRect(x,y,w,h,r,fill,stroke){ctx.beginPath();ctx.roundRect(x,y,w,h,r);if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.stroke()}}
+function draw(){
+ ctx.save();if(shake)ctx.translate(rnd(-shake,shake),rnd(-shake,shake));
+ const bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#182426');bg.addColorStop(1,'#0e151c');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ ctx.strokeStyle='#c9f36b12';ctx.lineWidth=1;for(let x=0;x<W;x+=28){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}for(let y=0;y<H;y+=28){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+ // outer rails
+ roundRect(trackL-8,0,8,H,4,'#303e38');roundRect(trackR,0,8,H,4,'#303e38');
+ for(const r of rows){
+  const segs=[];let cur=trackL;for(const g of [...r.gaps].sort((a,b)=>a.x-b.x)){if(g.x>cur)segs.push([cur,g.x-cur]);cur=Math.max(cur,g.x+g.w)}if(cur<trackR)segs.push([cur,trackR-cur]);
+  for(const [x,w] of segs){roundRect(x,r.y-7,w,14,5,'#52634a','#80916b');ctx.fillStyle='#b7d18c';ctx.fillRect(x+4,r.y-6,Math.max(0,w-8),2);ctx.fillStyle='#29372e';ctx.fillRect(x+5,r.y+4,Math.max(0,w-10),2)}
+  for(const g of r.gaps){ctx.fillStyle='#080d12';ctx.fillRect(g.x,r.y-9,g.w,18);ctx.strokeStyle='#ff789766';ctx.setLineDash([3,4]);ctx.strokeRect(g.x,r.y-8,g.w,16);ctx.setLineDash([])}
+  for(const h of r.hazards){if(h.type==='spike'){ctx.fillStyle='#ff7897';ctx.beginPath();ctx.moveTo(h.x,r.y-9);ctx.lineTo(h.x-12,r.y+8);ctx.lineTo(h.x+12,r.y+8);ctx.closePath();ctx.fill()}else{ctx.fillStyle='#ff9a6b';ctx.beginPath();ctx.arc(h.x,r.y,9,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#ffe0bd';ctx.stroke()}}
+  if(r.coin&&!r.coin.taken){ctx.save();ctx.translate(r.coin.x,r.y-17);ctx.rotate(elapsed*2);ctx.fillStyle='#c9f36b';ctx.shadowColor='#c9f36b';ctx.shadowBlur=12;ctx.beginPath();ctx.moveTo(0,-7);ctx.lineTo(6,0);ctx.lineTo(0,7);ctx.lineTo(-6,0);ctx.closePath();ctx.fill();ctx.restore()}
+ }
+ // ball glow + body
+ ctx.shadowColor='#c9f36b';ctx.shadowBlur=22;const grad=ctx.createRadialGradient(ball.x-5,ball.y-6,2,ball.x,ball.y,ballR+2);grad.addColorStop(0,'#f4ffc9');grad.addColorStop(.35,'#c9f36b');grad.addColorStop(1,'#669d39');ctx.fillStyle=grad;ctx.beginPath();ctx.arc(ball.x,ball.y,ballR,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle='#f1ffc6';ctx.lineWidth=2;ctx.stroke();
+ ctx.fillStyle='#263d25';ctx.beginPath();ctx.arc(ball.x-4,ball.y-4,3,0,Math.PI*2);ctx.fill();
+ for(const p of particles){ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,3,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;
+ // subtle lane marker
+ ctx.fillStyle='#c9f36b';ctx.globalAlpha=.16;ctx.fillRect(trackL,ball.y+28,trackR-trackL,1);ctx.globalAlpha=1;
+ if(flash){ctx.fillStyle='#ff7897';ctx.globalAlpha=flash*1.8;ctx.fillRect(0,0,W,H);ctx.globalAlpha=1}
+ ctx.restore();
+}
+function loop(now){if(state!=='running')return;const dt=Math.min(.032,(now-last)/1000||0);last=now;update(dt);draw();if(state==='running')requestAnimationFrame(loop)}
+function bindHold(id,key){const b=$(id);const down=e=>{if(state!=='running')return;e.preventDefault();hold[key]=true;b.classList.add('held');try{b.setPointerCapture(e.pointerId)}catch{}};const up=()=>{hold[key]=false;b.classList.remove('held')};b.addEventListener('pointerdown',down);['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,up))}
+bindHold('left','left');bindHold('right','right');
+$('start').addEventListener('click',()=>{if(state==='paused'){pause();return}if(state==='ready'||state==='over')reset();start();});
+$('pause').addEventListener('click',pause);$('restart').addEventListener('click',()=>{reset();start()});
+$('how').addEventListener('click',()=>{$('overlayTitle').textContent='How to play';$('overlayText').textContent='Steer with LEFT / RIGHT or A / D. Keep the ball on the solid track, avoid the red hazards and gaps, and collect the glowing green sparks. The track speeds up as your distance grows.';$('start').textContent='LET’S ROLL';$('overlay').hidden=false;state='ready';});
+canvas.addEventListener('pointerdown',e=>{if(state!=='running')return;const r=canvas.getBoundingClientRect();drag=(e.clientX-r.left)/r.width*W;canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointermove',e=>{if(drag===null||state!=='running')return;const r=canvas.getBoundingClientRect();drag=(e.clientX-r.left)/r.width*W});
+['pointerup','pointercancel','lostpointercapture'].forEach(ev=>canvas.addEventListener(ev,()=>drag=null));
+window.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();if(e.key==='Escape'||e.key.toLowerCase()==='p'){pause();return}if(state==='running')keys[e.key]=true});
+window.addEventListener('keyup',e=>{keys[e.key]=false});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='running')pause()});
+canvas.addEventListener('contextmenu',e=>e.preventDefault());
+reset();$('overlay').hidden=false;
+})();
+</script>
+</body>
+</html>
