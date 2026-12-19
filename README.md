@@ -9,6 +9,7 @@ A growing collection of polished, free-to-play browser games — built for quick
 - **[Space Impact](./games/space-impact/)** — Nokia-inspired side-scrolling space shooter with escalating enemy waves, heavy ships, energy pickups and mobile fire controls.
 - **[Bounce Quest](./games/bounce-quest/)** — Nokia-inspired bouncing-ball platform adventure with three routes, collectible stars, hazards and a local best time.
 - **[Traffic Racer](./games/traffic-racer/)** — Endless highway driving: dodge traffic, overtake rivals, use nitro and chase your longest distance.
+- **[Rapid Roll](./games/rapid-roll/)** — Nokia-inspired endless rolling survival: steer across a broken track, avoid hazards, collect sparks and beat your best distance.
 - **[Sky Hopper](./games/sky-hopper/)** — One-touch endless flight challenge with tap, click and keyboard controls, rising difficulty, medals and a local best score.
 - **[Neon Snake](./games/neon-snake/)** — A neon-styled Snake game with three difficulty settings and swipe/touch controls.
 - **[Brick Breaker](./games/brick-breaker/)** — Multi-level paddle-and-ball arcade action with brick patterns and power-ups.
