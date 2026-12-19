@@ -38,6 +38,7 @@ Arcade Lab is a mobile-first, same-device party and mini-game collection inspire
 
 ### 0. Endless & Nokia-inspired Classics
 - Traffic Racer ✓ — endless highway driving, traffic dodging, overtakes and nitro.
+- Bounce Quest ✓ — three-stage bouncing-ball platform adventure with collectibles and hazards.
 - Bounce-style Adventure — bouncing-ball platform adventure.
 - Space Impact-style Shooter — mobile-friendly space combat and enemy waves.
 - Pixel Jumper — endless vertical platform jumping.
