@@ -47,7 +47,7 @@ if(running&&!paused){ctx.fillStyle='#c6ff4d';ctx.font='800 13px system-ui';ctx.t
 }
 function update(dt){const turn=(keys.left?-1:0)+(keys.right?1:0),drive=(keys.forward?1:0)-(keys.reverse?1:0);car.a+=turn*(.95+Math.min(Math.abs(car.v)/150,1.3))*dt*(car.v<0?-1:1);car.v+=drive*245*dt;car.v*=Math.pow(drive===0?.965:.989,dt*60);car.v=clamp(car.v,-125,235);car.x+=Math.cos(car.a)*car.v*dt;car.y+=Math.sin(car.a)*car.v*dt;
 if(collision()){car.x-=Math.cos(car.a)*car.v*dt;car.y-=Math.sin(car.a)*car.v*dt;car.v*=-.18;if(hitCooldown<=0){hits++;$('hits').textContent=hits;hitCooldown=.65;beep(115,.12,'square')} }
-hitCooldown=Math.max(0,hitCooldown-dt);elapsed+=dt;const b=levels[level].bay,dx=car.x-b[0],dy=car.y-b[1],angle=Math.atan2(Math.sin(car.a-b[2]-Math.PI/2),Math.cos(car.a-b[2]-Math.PI/2));const aligned=Math.hypot(dx,dy)<31&&Math.abs(angle)<.28&&Math.abs(car.v)<13;
+hitCooldown=Math.max(0,hitCooldown-dt);elapsed+=dt;const b=levels[level].bay,dx=car.x-b[0],dy=car.y-b[1],angle=Math.atan2(Math.sin(car.a-(b[2]-Math.PI/2)),Math.cos(car.a-b[2]-Math.PI/2));const aligned=Math.hypot(dx,dy)<31&&Math.abs(angle)<.28&&Math.abs(car.v)<13;
 parkHold=aligned?parkHold+dt:Math.max(0,parkHold-dt*1.8);
 if(parkHold>0){ctx.fillStyle='#c6ff4d';ctx.fillRect(W/2-80,76,160*(parkHold/1.5),5)}
 if(aligned&&parkHold>=1.5){running=false;beep(760,.15);setTimeout(()=>{if(level===4){finished=true;overlay('PARKING MASTER!','All five courses cleared. Your final time: '+$('time').textContent+'. Can you do it with fewer hits?','CHALLENGE COMPLETE','PLAY AGAIN')}else{level++;overlay('PERFECT PARK!','Course cleared. Ready for the next, tighter parking test?','LEVEL COMPLETE','NEXT LEVEL')}},180)}
