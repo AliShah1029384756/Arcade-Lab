@@ -32,6 +32,8 @@ Arcade Lab is a mobile-first, same-device party and mini-game collection inspire
 | Sliding Puzzle | Added; browser QA pending | 1 |
 | Sumo Showdown | Added; browser QA pending | 1–2 |
 | Sling Puck | Added; browser QA pending | 1–2 |
+| Pixel Jumper | Added; browser QA pending | 1 |
+| Neon Maze | Added; browser QA pending | 1 |
 | Traffic Racer | Added; browser QA pending | 1 |
 
 ## Planned collection
@@ -40,10 +42,12 @@ Arcade Lab is a mobile-first, same-device party and mini-game collection inspire
 - Traffic Racer ✓ — endless highway driving, traffic dodging, overtakes and nitro.
 - Bounce Quest ✓ — three-stage bouncing-ball platform adventure with collectibles and hazards.
 - Space Impact ✓ — side-scrolling space shooter with escalating waves, heavy enemies and energy pickups.
+- Pixel Jumper ✓ — endless vertical platform climbing with auto-bounce, moving platforms and gems.
+- Neon Maze ✓ — five timed labyrinths with collectible orbs and locked exits.
 - Bounce-style Adventure — bouncing-ball platform adventure.
 - Space Impact-style Shooter — mobile-friendly space combat and enemy waves.
-- Pixel Jumper — endless vertical platform jumping.
-- Neon Maze — maze exploration, collectibles and timed challenges.
+- Pixel Jumper ✓
+- Neon Maze ✓
 - Snake Evolution — expanded survival/progression variant of the classic.
 - Car Parking — precision driving and parking challenges.
 - Bike Racing — traffic and stunt-focused riding.
