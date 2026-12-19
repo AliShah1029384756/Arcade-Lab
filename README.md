@@ -5,6 +5,7 @@ A growing collection of polished, free-to-play browser games — built for quick
 ## Play
 
 ### Arcade
+- **[Pixel Jumper](./games/pixel-jumper/)** — endless vertical platform jumper with auto-bounce, moving/spring platforms, gems and a local best height.
 - **[Space Impact](./games/space-impact/)** — Nokia-inspired side-scrolling space shooter with escalating enemy waves, heavy ships, energy pickups and mobile fire controls.
 - **[Bounce Quest](./games/bounce-quest/)** — Nokia-inspired bouncing-ball platform adventure with three routes, collectible stars, hazards and a local best time.
 - **[Traffic Racer](./games/traffic-racer/)** — Endless highway driving: dodge traffic, overtake rivals, use nitro and chase your longest distance.
@@ -14,6 +15,7 @@ A growing collection of polished, free-to-play browser games — built for quick
 - **[Space Invaders](./games/space-invaders/)** — Defend the galaxy in a wave-based space shooter with touch and keyboard controls.
 
 ### Think & Strategy
+- **[Neon Maze](./games/neon-maze/)** — five timed labyrinths with collectible energy orbs, locked exits and mobile direction controls.
 - **[Sliding Puzzle](./games/sliding-puzzle/)** — Arrange numbered tiles on 3×3, 4×4 or 5×5 boards with solvable shuffles, undo and hints.
 - **[Sudoku](./games/sudoku/)** — Fill a 9×9 grid with unique numbers using three difficulties, pencil notes and hints.
 - **[2048](./games/2048/)** — Slide and merge matching tiles, with undo and best-score tracking.
