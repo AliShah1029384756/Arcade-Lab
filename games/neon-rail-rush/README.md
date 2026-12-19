@@ -13,7 +13,8 @@ A standalone, mobile-first endless runner for Arcade Lab.
 ## Controls
 - **Mobile:** swipe left/right/up/down on the playfield, or use the large on-screen controls.
 - **Keyboard:** Left/Right or A/D to change lanes; Up/W/Space to jump; Down/S to slide.
-- Pause and restart are available below the playfield.
+- Pause, restart, sound, and fullscreen controls are available below the playfield.
+- Cycle through four environments and five runner skins; skins unlock through lifetime coin milestones.
 
 ## Game systems
 - Endless obstacle and coin spawning with changing lane combinations.
@@ -21,8 +22,13 @@ A standalone, mobile-first endless runner for Arcade Lab.
 - Seven-second coin magnet with an on-screen power-up indicator.
 - Nine-second shield pickup that protects against one obstacle collision.
 - Timed coin streaks with a visible multiplier and bonus distance scoring.
+- Four visual environments: Neon City, Sunset Line, Cyber Tunnel and Aurora Express.
+- Five unlockable runner looks, saved across sessions.
+- Daily 35-coin challenge and persistent achievements for milestones, power-ups and combos.
+- Haptic feedback on supported mobile devices, coin/power-up particle bursts and collision feedback.
+- Safe-area spacing, portrait and landscape layouts, fullscreen support and swipe-cancel handling.
 - Animated runner legs and a richer neon rail-city backdrop.
-- Distance, coin count and locally saved best distance.
+- Distance, coin count, lifetime coins, achievements and locally saved best distance.
 - Synthesized sound effects with a sound toggle.
 - Responsive canvas rendering and visibility auto-pause.
 
