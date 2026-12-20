@@ -29,6 +29,7 @@ This checklist distinguishes source-level checks from real-device checks. Do not
 - [x] Run summary calls out a new personal best when a ranked record is beaten.
 - [x] Career statistics are sanitized before display.
 - [x] Cheat/Zen runs are excluded from career distance and coin totals as well as ranked records and progression currency.
+- [x] Daily 35-coin challenge grants its 50-coin bonus once per local calendar day.
 - [x] Portrait layout uses a three-column utility control grid; short landscape uses six columns.
 
 ## Manual browser / device checks — pending
