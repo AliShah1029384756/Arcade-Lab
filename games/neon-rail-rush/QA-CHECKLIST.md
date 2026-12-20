@@ -18,6 +18,9 @@ This checklist distinguishes source-level checks from real-device checks. Do not
 - [x] Cheat / Zen runs do not add new unlock currency or achievements.
 - [x] Each ranked mode retains its own top five local scores.
 - [x] Career statistics and mission HUD writes are kept out of unnecessary per-frame updates.
+- [x] Active power-up duration is visible in the HUD.
+- [x] Run summary calls out a new personal best when a ranked record is beaten.
+- [x] Career statistics are sanitized before display.
 - [x] Portrait layout uses a three-column utility control grid; short landscape uses six columns.
 
 ## Manual browser / device checks — pending
