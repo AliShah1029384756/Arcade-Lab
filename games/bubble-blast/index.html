@@ -342,6 +342,7 @@
     sfx.snap();
     if (landedPower) applyPower(r, c, landedPower);
     else resolve(r, c);
+    checkBoardClear();
     var newLevel = 1 + Math.floor(score / 500);
     if (newLevel > level) { level = newLevel; levelFlash = 1.6; ['bomb','rainbow','lightning'].forEach(function(k){ powerCharges[k] = Math.min(3, powerCharges[k] + 1); }); sfx.level(); }
     if (shots > 0 && shots % Math.max(4, ADD_EVERY - Math.floor((level - 1) / 2)) === 0) addRow();
@@ -489,6 +490,29 @@
   ['bomb','rainbow','lightning'].forEach(function(kind){
     document.getElementById('power-'+kind).addEventListener('click',function(){selectPower(kind);});
   })
+
+  function checkBoardClear() {
+    var remaining = false;
+    for (var r = 0; r < grid.length && !remaining; r++) {
+      for (var c = 0; c < rowLen(r); c++) if (get(r,c)) { remaining = true; break; }
+    }
+    if (remaining) return false;
+    score += 500;
+    combo = 0;
+    shots = 0;
+    var rows = Math.min(8, ROWS_START + Math.floor(level / 2) + 1);
+    grid = []; parity = 0;
+    for (var nr = 0; nr < rows; nr++) {
+      var newRow = [];
+      for (var nc = 0; nc < rowLen(nr); nc++) newRow.push(1 + ((Math.random() * COLORS.length) | 0));
+      grid.push(newRow);
+    }
+    cur = pickColor(); next = pickColor();
+    levelFlash = 1.8;
+    sfx.level();
+    updateHud();
+    return true;
+  }
 
   function trimRows() {
     while (grid.length > 1) {
@@ -706,6 +730,7 @@
 
   function swapBubbles(){if(state!==STATE.PLAYING||flying)return;var tmp=cur;cur=next;next=tmp;sfx.snap();}
   canvas.addEventListener('pointerdown', function (e) {
+    if (canvas.setPointerCapture && e.pointerId !== undefined) { try { canvas.setPointerCapture(e.pointerId); } catch (err) {} }
     var tapPos=canvasPos(e,true);
     if(state===STATE.PLAYING && tapPos && tapPos.x>W-95 && tapPos.y>H-105){swapBubbles();return;}
     if (state === STATE.READY) { startGame(); return; }
@@ -719,6 +744,7 @@
   canvas.addEventListener('pointerup', function (e) {
     if (state !== STATE.PLAYING) return;
     if (e.pointerType === 'touch') fire();
+    if (canvas.releasePointerCapture && e.pointerId !== undefined && canvas.hasPointerCapture && canvas.hasPointerCapture(e.pointerId)) { try { canvas.releasePointerCapture(e.pointerId); } catch (err) {} }
   });
 
   window.addEventListener('keydown', function (e) {
