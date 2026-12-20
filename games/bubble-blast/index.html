@@ -214,7 +214,8 @@
     snap:  function () { beep(420, 0.05, 'sine', 0.07); },
     pop:   function (n) { beep(520 + Math.min(8, n) * 55, 0.16, 'triangle', 0.10); },
     drop:  function () { beep(240, 0.18, 'sine', 0.08); },
-    over:  function () { beep(170, 0.28, 'square', 0.12); setTimeout(function () { beep(110, 0.34, 'square', 0.10); }, 140); }
+    over:  function () { beep(170, 0.28, 'square', 0.12); setTimeout(function () { beep(110, 0.34, 'square', 0.10); }, 140); },
+    level: function () { beep(740, 0.09, 'triangle', 0.08); setTimeout(function(){beep(980,0.13,'triangle',0.08);},90); }
   };
   var muteBtn = document.getElementById('mute-btn');
   muteBtn.addEventListener('click', function (e) {
@@ -234,7 +235,7 @@
   var COLORS = ['#ff5d6c', '#ffc247', '#59d17e', '#4a90ff', '#b56cff', '#33d6d6'];
 
   var grid, parity, ang, shooterX, cur, next, proj, flying, shots, score, deadKey, shake, popFx, spawnAnim;
-  var level = 1, combo = 0, powerMode = null, powerCharges = { bomb: 2, rainbow: 2, lightning: 2 };
+  var level = 1, combo = 0, powerMode = null, levelFlash = 0, powerCharges = { bomb: 2, rainbow: 2, lightning: 2 };
 
   function off(r) { return (r + parity) & 1; }
   function rowLen(r) { return off(r) ? COLS - 1 : COLS; }
@@ -280,7 +281,7 @@
     ang = 0; shooterX = W / 2;
     proj = null; flying = false; shots = 0; score = 0;
     deadKey = ''; shake = 0; popFx = []; spawnAnim = 0;
-    level = 1; combo = 0; powerMode = null; powerCharges = { bomb: 2, rainbow: 2, lightning: 2 }; updatePowerButtons();
+    level = 1; combo = 0; powerMode = null; levelFlash = 0; powerCharges = { bomb: 2, rainbow: 2, lightning: 2 }; updatePowerButtons();
     cur = pickColor(); next = pickColor();
     updateHud();
   }
@@ -341,7 +342,8 @@
     sfx.snap();
     if (landedPower) applyPower(r, c, landedPower);
     else resolve(r, c);
-    level = 1 + Math.floor(score / 500);
+    var newLevel = 1 + Math.floor(score / 500);
+    if (newLevel > level) { level = newLevel; levelFlash = 1.6; ['bomb','rainbow','lightning'].forEach(function(k){ powerCharges[k] = Math.min(3, powerCharges[k] + 1); }); sfx.level(); }
     if (shots > 0 && shots % Math.max(4, ADD_EVERY - Math.floor((level - 1) / 2)) === 0) addRow();
     updateHud();
     updatePowerButtons();
@@ -442,8 +444,10 @@
     if (kind === 'rainbow') {
       var counts = {}, nb = neighbors(r, c);
       for (var i = 0; i < nb.length; i++) { var v = get(nb[i][0], nb[i][1]); if (v) counts[v] = (counts[v] || 0) + 1; }
-      var chosen = cur, max = 0;
+      var chosen = 0, max = 0;
       Object.keys(counts).forEach(function(k){ if(counts[k] > max){max=counts[k];chosen=parseInt(k,10);} });
+      if (!chosen) { var totals = {}; for(var rr=0;rr<grid.length;rr++) for(var cc=0;cc<rowLen(rr);cc++) if(get(rr,cc)) totals[get(rr,cc)] = (totals[get(rr,cc)]||0)+1; Object.keys(totals).forEach(function(k){if(totals[k]>max){max=totals[k];chosen=parseInt(k,10);}}); }
+      if (!chosen) chosen = cur;
       set(r,c,chosen); resolve(r,c); return;
     }
     if (kind === 'bomb') {
@@ -551,6 +555,7 @@
   // ===== Update =====
   function update(dt) {
     if (spawnAnim > 0) spawnAnim = Math.max(0, spawnAnim - 0.08 * dt);
+    if (levelFlash > 0) levelFlash = Math.max(0, levelFlash - 0.025 * dt);
     if (shake > 0) { shake *= 0.88; if (shake < 0.5) shake = 0; }
     for (var i = popFx.length - 1; i >= 0; i--) {
       var f = popFx[i];
@@ -625,16 +630,39 @@
       bubble(f.x, f.y, (R - 1) * Math.max(0.15, f.life), f.c, f.life);
     }
 
-    // 瞄准虚线
+    // Predictive aim guide with wall bounces and obstacle detection.
     if (state === STATE.PLAYING && !flying) {
       ctx.save();
-      ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.lineWidth = 3;
-      ctx.setLineDash([6, 10]);
-      ctx.beginPath();
-      ctx.moveTo(shooterX + Math.sin(ang) * 26, SHOOTER_Y - Math.cos(ang) * 26);
-      ctx.lineTo(shooterX + Math.sin(ang) * 210, SHOOTER_Y - Math.cos(ang) * 210);
-      ctx.stroke();
+      var gx = shooterX + Math.sin(ang) * 25, gy = SHOOTER_Y - Math.cos(ang) * 25;
+      var gvx = Math.sin(ang) * 8, gvy = -Math.cos(ang) * 8, points = [];
+      for (var stepNo=0; stepNo<38; stepNo++) {
+        gx += gvx; gy += gvy;
+        if (gx < R) { gx=R; gvx=Math.abs(gvx); }
+        if (gx > W-R) { gx=W-R; gvx=-Math.abs(gvx); }
+        points.push([gx,gy]);
+        if (gy <= GRID_TOP+R) break;
+        var hit=false;
+        for(var gr=0;gr<grid.length && !hit;gr++) for(var gc=0;gc<rowLen(gr);gc++) if(get(gr,gc)){
+          var ddx=cellX(gr,gc)-gx, ddy=cellY(gr)-gy;
+          if(ddx*ddx+ddy*ddy < (R*2-2)*(R*2-2)){hit=true;break;}
+        }
+        if(hit) break;
+      }
+      ctx.strokeStyle='rgba(198,255,77,.32)';ctx.lineWidth=2;ctx.setLineDash([5,7]);
+      ctx.beginPath();ctx.moveTo(shooterX+Math.sin(ang)*25,SHOOTER_Y-Math.cos(ang)*25);
+      for(var pi=0;pi<points.length;pi++)ctx.lineTo(points[pi][0],points[pi][1]);
+      ctx.stroke();ctx.setLineDash([]);
+      for(var di=2;di<points.length;di+=4){ctx.beginPath();ctx.arc(points[di][0],points[di][1],2.4,0,6.2832);ctx.fillStyle='#c6ff4d';ctx.fill();}
       ctx.restore();
+    }
+    if (levelFlash > 0) {
+      ctx.save();ctx.globalAlpha=Math.min(1,levelFlash);
+      ctx.textAlign='center';ctx.font='900 26px system-ui';ctx.fillStyle='#c6ff4d';
+      ctx.shadowColor='#c6ff4d';ctx.shadowBlur=18;ctx.fillText('LEVEL '+level+'!',W/2,150);ctx.restore();
+    }
+    if (combo > 1 && state === STATE.PLAYING) {
+      ctx.save();ctx.textAlign='center';ctx.font='800 15px system-ui';ctx.fillStyle='#ffd76e';
+      ctx.fillText('🔥 COMBO ×'+combo,W/2,SHOOTER_Y-62);ctx.restore();
     }
 
     // 炮台
@@ -651,7 +679,7 @@
     ctx.fillStyle = 'rgba(255,255,255,.55)';
     ctx.font = '700 11px -apple-system, system-ui, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText(t('bubbleShooter.next'), W - 48, H - 78);
+    ctx.fillText('NEXT · TAP TO SWAP', W - 67, H - 82);
     if (next) bubble(W - 48, H - 46, 15, next, 1);
 
     // 弹道上的球
@@ -676,7 +704,10 @@
     if (p) aimAt(p.x, p.y);
   });
 
+  function swapBubbles(){if(state!==STATE.PLAYING||flying)return;var tmp=cur;cur=next;next=tmp;sfx.snap();}
   canvas.addEventListener('pointerdown', function (e) {
+    var tapPos=canvasPos(e,true);
+    if(state===STATE.PLAYING && tapPos && tapPos.x>W-95 && tapPos.y>H-105){swapBubbles();return;}
     if (state === STATE.READY) { startGame(); return; }
     if (state !== STATE.PLAYING) return;
     var p = canvasPos(e, true);
@@ -698,6 +729,7 @@
       return;
     }
     if (state !== STATE.PLAYING) return;
+    if (k === 'x') { e.preventDefault(); swapBubbles(); return; }
     if (k === 'arrowleft' || k === 'a') { e.preventDefault(); ang = Math.max(-MAX_ANG, ang - 0.06); }
     if (k === 'arrowright' || k === 'd') { e.preventDefault(); ang = Math.min(MAX_ANG, ang + 0.06); }
   });
