@@ -18,6 +18,7 @@ A growing collection of polished, free-to-play browser games — built for quick
 - **[Space Invaders](./games/space-invaders/)** — Defend the galaxy in a wave-based space shooter with touch and keyboard controls.
 
 ### Think & Strategy
+- **[Bubble Blast](./games/bubble-blast/)** — aim and match three or more bubbles, detach unsupported clusters and chain pops for bigger scores. Adapted from mashukui’s MIT-licensed Web Games project; see the game folder for attribution and license.
 - **[Neon Maze](./games/neon-maze/)** — five timed labyrinths with collectible energy orbs, locked exits and mobile direction controls.
 - **[Sliding Puzzle](./games/sliding-puzzle/)** — Arrange numbered tiles on 3×3, 4×4 or 5×5 boards with solvable shuffles, undo and hints.
 - **[Sudoku](./games/sudoku/)** — Fill a 9×9 grid with unique numbers using three difficulties, pencil notes and hints.
