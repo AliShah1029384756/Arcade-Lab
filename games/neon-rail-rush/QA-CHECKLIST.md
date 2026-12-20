@@ -1,0 +1,36 @@
+# Neon Rail Rush — QA checklist
+
+This checklist distinguishes source-level checks from real-device checks. Do not mark the game fully tested until the manual device checks have actually been performed.
+
+## Source / implementation checks
+
+- [x] JavaScript parses without syntax errors after the latest source updates.
+- [x] Three-lane obstacle waves keep at least two lanes open for each single-obstacle wave.
+- [x] Repeated obstacle lanes are avoided where possible.
+- [x] Survival pacing has a minimum spawn interval to preserve reaction time.
+- [x] Obstacle warning appears earlier in the approach.
+- [x] Time Attack ends with a mode-specific completion message.
+- [x] Best distance and local leaderboard are separated by game mode.
+- [x] Zen and cheat-enabled runs are unranked.
+- [x] Sound, vibration, environment, runner and mode preferences persist locally.
+- [x] Stored arrays and mode-record data receive basic validation before use.
+- [x] Portrait layout uses a three-column utility control grid; short landscape uses six columns.
+
+## Manual browser / device checks — pending
+
+- [ ] Android Chrome: start, pause, resume and restart.
+- [ ] Android Chrome: swipe left/right, jump, double jump and slide.
+- [ ] Android Chrome: test each obstacle type and verify hitboxes feel fair.
+- [ ] Android Chrome: collect coins, magnet and shield.
+- [ ] Android Chrome: test all four modes and confirm each mode's best score is isolated.
+- [ ] Android Chrome: verify sound and vibration toggles persist after reload.
+- [ ] Android Chrome: verify environment, runner and selected mode persist after reload.
+- [ ] Android Chrome: check layout on narrow portrait screens and landscape.
+- [ ] Android Chrome: check sustained play for frame drops, overheating or memory growth.
+- [ ] Desktop browser: test keyboard controls, fullscreen and Escape pause.
+- [ ] Browser storage disabled / corrupted: verify the game still starts with default progress.
+- [ ] GitHub Pages: verify latest commit is deployed and refresh does not serve stale HTML.
+
+## Release gate
+
+The game is not considered fully QA-approved until the pending manual checks have been completed on at least one Android phone and one desktop browser.
