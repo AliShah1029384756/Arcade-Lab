@@ -26,7 +26,7 @@ Each ranked mode keeps its own best distance and local top-run list. Zen and che
 - Three-lane procedural track and obstacle waves.
 - Trains, jump barriers, slide signs, coins, magnet and shield pickups.
 - Obstacle approach warnings, starting collision grace and shield protection.
-- Combo scoring, daily coin challenge, achievements and unlockable runner palettes.
+- Combo scoring, a daily 35-coin challenge that carries progress across runs, achievements and unlockable runner palettes.
 - Four visual environments, sound and vibration preferences.
 - Local career statistics, per-mode personal bests and local leaderboards.
 - Fullscreen support and responsive portrait/landscape layouts.
