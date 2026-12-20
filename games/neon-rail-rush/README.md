@@ -1,6 +1,6 @@
 # Neon Rail Rush — Game 026
 
-A standalone, mobile-first endless runner for Arcade Lab (build 1.6.1). The game is built with HTML, CSS, Canvas and JavaScript and is hosted on GitHub Pages.
+A standalone, mobile-first endless runner for Arcade Lab (build 1.6.2). The game is built with HTML, CSS, Canvas and JavaScript and is hosted on GitHub Pages.
 
 ## Game modes
 
@@ -34,7 +34,7 @@ Each ranked mode keeps its own best distance and local top-run list. Zen and che
 - In-run coin milestones (10 and 25 coins) add achievement goals.
 - Sound and vibration preferences.
 - Local career statistics, per-mode personal bests and local leaderboards; cheat/Zen runs do not inflate progression currency, daily rewards or career distance/coin totals.
-- Fullscreen support and responsive portrait/landscape layouts.
+- Fullscreen support and responsive portrait/landscape layouts, with a stable mobile HUD that cannot expand or shift when distance digits grow.
 - Optional cheat console; cheat runs are unranked.
 
 ## Local data and privacy
