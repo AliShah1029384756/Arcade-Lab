@@ -1,55 +1,38 @@
 # Neon Rail Rush — QA checklist
 
-This checklist distinguishes source-level checks from real-device checks. Do not mark the game fully tested until the manual device checks have actually been performed.
+## Source checks
 
-## Source / implementation checks
+- [x] Build 2.0.0 replaces the previous page structure with a touch-first game layout.
+- [x] JavaScript parses without syntax errors.
+- [x] No duplicate HTML IDs.
+- [x] Fixed HUD cards do not expand with distance values.
+- [x] Canvas resizes to the game stage without changing the logical game coordinate system.
+- [x] Three lanes use consistent lane indices for movement, drawing and collision.
+- [x] Single-obstacle spawn waves preserve alternate lanes.
+- [x] Train, barrier and sign have distinct collision rules.
+- [x] Jump, double jump and slide actions are supported.
+- [x] Magnet attracts nearby coins and shield blocks one obstacle hit.
+- [x] Pause, resume, restart and game-over flow are present.
+- [x] Previous build's personal-best value is migrated into the new save key.
+- [x] Sound and vibration settings persist locally.
+- [x] Portrait and short-landscape layouts have dedicated responsive rules.
 
-- [x] JavaScript parses without syntax errors after build 1.6.2 updates.
-- [x] No duplicate HTML IDs or unresolved JavaScript DOM ID references in the source.
-- [x] Animated aurora, speed streaks, arena vignette, runner lean/limb motion and distinct environment landmarks are integrated.
-- [x] Active Magnet and Shield states render distinct pulsing player-field effects.
-- [x] Daily 35-coin challenge grants a one-time +50 bonus coins reward and persists completion by date.
-- [x] 10-coin and 25-coin run milestones award achievements.
-
-- [x] JavaScript parses without syntax errors after the latest source updates.
-- [x] Three-lane obstacle waves keep at least two lanes open for each single-obstacle wave.
-- [x] Repeated obstacle lanes are avoided where possible.
-- [x] Survival pacing has a minimum spawn interval to preserve reaction time.
-- [x] Obstacle warning appears earlier in the approach.
-- [x] Time Attack ends with a mode-specific completion message.
-- [x] Best distance and local leaderboard are separated by game mode.
-- [x] Zen and cheat-enabled runs are unranked.
-- [x] Sound, vibration, environment, runner and mode preferences persist locally.
-- [x] Stored arrays and mode-record data receive basic validation before use.
-- [x] Daily coin challenge progress is saved when coins are collected, not on every animation frame.
-- [x] Cheat / Zen runs do not add new unlock currency or achievements.
-- [x] Each ranked mode retains its own top five local scores.
-- [x] Career statistics and mission HUD writes are kept out of unnecessary per-frame updates.
-- [x] Active power-up duration is visible in the HUD.
-- [x] Run summary calls out a new personal best when a ranked record is beaten.
-- [x] Career statistics are sanitized before display.
-- [x] Cheat/Zen runs are excluded from career distance and coin totals as well as ranked records and progression currency.
-- [x] Daily 35-coin challenge grants its 50-coin bonus once per local calendar day.
-- [x] Portrait layout uses a three-column utility control grid; short landscape uses six columns.
-- [x] Mobile distance HUD uses a fixed six-track grid (3 + 2 cards) so growing distance values do not reflow the score row.
-- [x] Distance DOM text updates only when the displayed whole-metre value changes.
-- [x] Mobile touch controls retain larger tap targets and fit narrow screens without button text overflow.
-
-## Manual browser / device checks — pending
+## Manual device checks — pending
 
 - [ ] Android Chrome: start, pause, resume and restart.
-- [ ] Android Chrome: swipe left/right, jump, double jump and slide.
-- [ ] Android Chrome: test each obstacle type and verify hitboxes feel fair.
-- [ ] Android Chrome: collect coins, magnet and shield.
-- [ ] Android Chrome: test all four modes and confirm each mode's best score is isolated.
-- [ ] Android Chrome: verify sound and vibration toggles persist after reload.
-- [ ] Android Chrome: verify environment, runner and selected mode persist after reload.
-- [ ] Android Chrome: check layout on narrow portrait screens and landscape.
-- [ ] Android Chrome: check sustained play for frame drops, overheating or memory growth.
-- [ ] Desktop browser: test keyboard controls, fullscreen and Escape pause.
-- [ ] Browser storage disabled / corrupted: verify the game still starts with default progress.
-- [ ] GitHub Pages: verify latest commit is deployed and refresh does not serve stale HTML.
+- [ ] Android Chrome: swipe in all four directions.
+- [ ] Android Chrome: use all four on-screen controls with one thumb.
+- [ ] Android Chrome: jump and double-jump over barriers.
+- [ ] Android Chrome: slide under signs.
+- [ ] Android Chrome: change lanes to avoid trains.
+- [ ] Android Chrome: collect coins and test magnet and shield pickups.
+- [ ] Android Chrome: verify distance can grow without any layout movement.
+- [ ] Android Chrome: verify portrait and landscape layouts.
+- [ ] Android Chrome: test sustained play for frame drops or overheating.
+- [ ] Desktop browser: test keyboard, Escape pause and fullscreen.
+- [ ] Verify personal best and sound/vibration settings after reload.
+- [ ] Verify GitHub Pages serves build 2.0.0.
 
 ## Release gate
 
-The game is not considered fully QA-approved until the pending manual checks have been completed on at least one Android phone and one desktop browser.
+Do not mark the rebuild fully QA-approved until manual checks have been completed on an Android phone and a desktop browser.
