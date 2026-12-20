@@ -327,6 +327,7 @@
     proj = { x: shooterX, y: SHOOTER_Y, c: cur, vx: Math.sin(ang), vy: -Math.cos(ang), power: powerMode };
     if (powerMode) { powerCharges[powerMode]--; powerMode = null; updatePowerButtons(); }
     flying = true; shots++;
+    updatePowerButtons();
     sfx.fire();
   }
 
@@ -527,6 +528,7 @@
     document.getElementById('final-score').textContent = score;
     refreshBest();
     overOverlay.classList.remove('hidden');
+    updatePowerButtons();
   }
 
   function startGame() {
