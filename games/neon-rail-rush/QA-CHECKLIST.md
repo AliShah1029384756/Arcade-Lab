@@ -14,6 +14,10 @@ This checklist distinguishes source-level checks from real-device checks. Do not
 - [x] Zen and cheat-enabled runs are unranked.
 - [x] Sound, vibration, environment, runner and mode preferences persist locally.
 - [x] Stored arrays and mode-record data receive basic validation before use.
+- [x] Daily coin challenge progress is saved when coins are collected, not on every animation frame.
+- [x] Cheat / Zen runs do not add new unlock currency or achievements.
+- [x] Each ranked mode retains its own top five local scores.
+- [x] Career statistics and mission HUD writes are kept out of unnecessary per-frame updates.
 - [x] Portrait layout uses a three-column utility control grid; short landscape uses six columns.
 
 ## Manual browser / device checks — pending
