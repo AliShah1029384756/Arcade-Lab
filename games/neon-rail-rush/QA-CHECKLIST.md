@@ -4,7 +4,7 @@ This checklist distinguishes source-level checks from real-device checks. Do not
 
 ## Source / implementation checks
 
-- [x] JavaScript parses without syntax errors after build 1.6.1 updates.
+- [x] JavaScript parses without syntax errors after build 1.6.2 updates.
 - [x] No duplicate HTML IDs or unresolved JavaScript DOM ID references in the source.
 - [x] Animated aurora, speed streaks, arena vignette, runner lean/limb motion and distinct environment landmarks are integrated.
 - [x] Active Magnet and Shield states render distinct pulsing player-field effects.
@@ -31,6 +31,9 @@ This checklist distinguishes source-level checks from real-device checks. Do not
 - [x] Cheat/Zen runs are excluded from career distance and coin totals as well as ranked records and progression currency.
 - [x] Daily 35-coin challenge grants its 50-coin bonus once per local calendar day.
 - [x] Portrait layout uses a three-column utility control grid; short landscape uses six columns.
+- [x] Mobile distance HUD uses a fixed six-track grid (3 + 2 cards) so growing distance values do not reflow the score row.
+- [x] Distance DOM text updates only when the displayed whole-metre value changes.
+- [x] Mobile touch controls retain larger tap targets and fit narrow screens without button text overflow.
 
 ## Manual browser / device checks — pending
 
