@@ -4,6 +4,12 @@ This checklist distinguishes source-level checks from real-device checks. Do not
 
 ## Source / implementation checks
 
+- [x] JavaScript parses without syntax errors after build 1.6.0 updates.
+- [x] No duplicate HTML IDs or unresolved JavaScript DOM ID references in the source.
+- [x] Animated aurora, speed streaks, arena vignette and runner limb motion are integrated.
+- [x] Daily 35-coin challenge grants a one-time +50 bonus coins reward and persists completion by date.
+- [x] 10-coin and 25-coin run milestones award achievements.
+
 - [x] JavaScript parses without syntax errors after the latest source updates.
 - [x] Three-lane obstacle waves keep at least two lanes open for each single-obstacle wave.
 - [x] Repeated obstacle lanes are avoided where possible.
