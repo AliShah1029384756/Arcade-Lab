@@ -12,7 +12,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;min-height:100%;background:var(--bg);color:var(--white);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
 body{min-height:100svh;min-height:100dvh;overflow-x:hidden;overscroll-behavior:none}
-button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}button:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+button{font:inherit;color:inherit}
 .app{width:min(100%,620px);height:100svh;height:100dvh;min-height:0;margin:auto;padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:9px}
 .header{height:40px;flex:none;display:flex;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:inherit;min-width:0}
@@ -52,7 +52,6 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}button
 .footline{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;color:#8199ad;font-size:9px}
 .footline button{border:0;background:transparent;color:#b9cbd8;padding:5px;font-size:9px;font-weight:800}
 @media(max-height:700px) and (orientation:portrait){.app{gap:6px}.header{height:34px}.brand img{width:28px;height:28px}.heading h1{font-size:30px}.heading p{font-size:9px}.stat{padding:5px}.stat b{font-size:17px}.stage{min-height:0}.move,.action-pad .secondary{min-height:48px}.footline{font-size:8px}}
-@media(max-height:760px) and (orientation:portrait){.heading h1{font-size:clamp(25px,7vw,34px)}.heading p{font-size:9px}.app{gap:6px}.control-deck{gap:6px}.move-pad,.action-pad{gap:5px}.move,.action-pad .secondary{min-height:46px}.stage{min-height:190px}}
 @media(max-width:360px){.app{padding-left:7px;padding-right:7px;gap:6px}.game-tag{font-size:8px;padding:6px}.stat small{font-size:7px}.move{min-height:48px;font-size:9px}.move span{font-size:17px}.action-pad .secondary{font-size:9px;padding:0 5px}}
 @media(orientation:landscape) and (max-height:560px){.app{width:min(100%,900px);height:100svh;height:100dvh;gap:4px;padding:4px}.header{height:28px;flex:none}.heading{display:none}.hud{gap:5px}.stat{padding:4px}.stat b{font-size:15px}.stage{flex:1 1 0;min-height:0;max-height:none}.control-deck{grid-template-columns:1.1fr .9fr;gap:6px}.move-pad,.action-pad{gap:5px}.move,.action-pad .secondary{min-height:38px;font-size:9px}.move span{font-size:16px}.footline{font-size:8px}.game-tag{display:none}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
