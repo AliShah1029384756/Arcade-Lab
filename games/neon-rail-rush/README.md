@@ -27,7 +27,8 @@ Each ranked mode keeps its own best distance and local top-run list. Zen and che
 - Trains, jump barriers, slide signs, coins, magnet and shield pickups.
 - Obstacle approach warnings, starting collision grace and shield protection.
 - Combo scoring, a daily 35-coin challenge that carries progress across runs, achievements, unlockable runner palettes and a personal-best run summary.
-- Four visual environments with animated aurora ribbons, layered skyline, trackside light pulses, high-speed streaks and a refreshed arena vignette.
+- Four distinct visual environments: Neon City skyline, Sunset Line sun disc, Cyber Tunnel archways and Aurora Express glow effects.
+- Animated aurora ribbons, trackside light pulses, high-speed streaks, runner lean/limb motion, pulsing Magnet/Shield fields and refreshed arena vignette.
 - Animated runner arm/leg movement, brighter train lighting and responsive button feedback.
 - Daily 35-coin challenge now grants a one-time +50 bonus coins reward per calendar day, with an on-screen completion state.
 - In-run coin milestones (10 and 25 coins) add achievement goals.
