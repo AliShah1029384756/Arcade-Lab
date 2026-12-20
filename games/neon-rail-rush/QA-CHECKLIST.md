@@ -4,7 +4,7 @@ This checklist distinguishes source-level checks from real-device checks. Do not
 
 ## Source / implementation checks
 
-- [x] JavaScript parses without syntax errors after build 1.6.0 updates.
+- [x] JavaScript parses without syntax errors after build 1.6.1 updates.
 - [x] No duplicate HTML IDs or unresolved JavaScript DOM ID references in the source.
 - [x] Animated aurora, speed streaks, arena vignette, runner lean/limb motion and distinct environment landmarks are integrated.
 - [x] Active Magnet and Shield states render distinct pulsing player-field effects.
@@ -28,6 +28,7 @@ This checklist distinguishes source-level checks from real-device checks. Do not
 - [x] Active power-up duration is visible in the HUD.
 - [x] Run summary calls out a new personal best when a ranked record is beaten.
 - [x] Career statistics are sanitized before display.
+- [x] Cheat/Zen runs are excluded from career distance and coin totals as well as ranked records and progression currency.
 - [x] Portrait layout uses a three-column utility control grid; short landscape uses six columns.
 
 ## Manual browser / device checks — pending
