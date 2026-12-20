@@ -12,7 +12,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;min-height:100%;background:var(--bg);color:var(--white);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
 body{min-height:100svh;min-height:100dvh;overflow-x:hidden;overscroll-behavior:none}
-button{font:inherit;color:inherit}
+button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}button:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
 .app{width:min(100%,620px);height:100svh;height:100dvh;min-height:0;margin:auto;padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:9px}
 .header{height:40px;flex:none;display:flex;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:inherit;min-width:0}
@@ -43,7 +43,7 @@ button{font:inherit;color:inherit}
 .secondary{min-height:42px;border:1px solid #36536a;border-radius:10px;background:#102337;color:#d9e8f5;font-size:10px;font-weight:900;letter-spacing:.08em;padding:0 12px}
 .control-deck{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .move-pad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-.move{min-height:55px;border:1px solid #34536a;border-radius:12px;background:linear-gradient(145deg,#19344a,#102235);font-size:10px;font-weight:1000;letter-spacing:.06em;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.move{min-height:55px;border:1px solid #34536a;border-radius:12px;background:linear-gradient(145deg,#19344a,#102235);font-size:10px;font-weight:1000;letter-spacing:.06em;touch-action:none;user-select:none;-webkit-user-select:none}
 .move span{display:block;font-size:19px;line-height:1.1;margin-bottom:2px;color:var(--mint)}
 .move:active,.secondary:active{background:#245044;border-color:var(--mint)}
 .action-pad{display:grid;grid-template-columns:1fr 1fr;gap:7px}
@@ -52,6 +52,7 @@ button{font:inherit;color:inherit}
 .footline{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;color:#8199ad;font-size:9px}
 .footline button{border:0;background:transparent;color:#b9cbd8;padding:5px;font-size:9px;font-weight:800}
 @media(max-height:700px) and (orientation:portrait){.app{gap:6px}.header{height:34px}.brand img{width:28px;height:28px}.heading h1{font-size:30px}.heading p{font-size:9px}.stat{padding:5px}.stat b{font-size:17px}.stage{min-height:0}.move,.action-pad .secondary{min-height:48px}.footline{font-size:8px}}
+@media(max-height:760px) and (orientation:portrait){.heading h1{font-size:clamp(25px,7vw,34px)}.heading p{font-size:9px}.app{gap:6px}.control-deck{gap:6px}.move-pad,.action-pad{gap:5px}.move,.action-pad .secondary{min-height:46px}.stage{min-height:190px}}
 @media(max-width:360px){.app{padding-left:7px;padding-right:7px;gap:6px}.game-tag{font-size:8px;padding:6px}.stat small{font-size:7px}.move{min-height:48px;font-size:9px}.move span{font-size:17px}.action-pad .secondary{font-size:9px;padding:0 5px}}
 @media(orientation:landscape) and (max-height:560px){.app{width:min(100%,900px);height:100svh;height:100dvh;gap:4px;padding:4px}.header{height:28px;flex:none}.heading{display:none}.hud{gap:5px}.stat{padding:4px}.stat b{font-size:15px}.stage{flex:1 1 0;min-height:0;max-height:none}.control-deck{grid-template-columns:1.1fr .9fr;gap:6px}.move-pad,.action-pad{gap:5px}.move,.action-pad .secondary{min-height:38px;font-size:9px}.move span{font-size:16px}.footline{font-size:8px}.game-tag{display:none}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
@@ -112,14 +113,14 @@ function action(a){if(!active||paused)return;if(a==='left')playerLane=Math.max(0
 function playerY(){return 555-Math.sin((jumpTime/.72)*Math.PI)*112}
 function collision(o){if(o.z<.88||o.z>1.03||o.done)return false;const dx=Math.abs(playerX-o.lane);if(o.type==='coin'&&magnetTime>0&&o.z>.66&&dx<1.15)return true;if(dx>.42)return false;if(o.type==='coin'||o.type==='magnet'||o.type==='shield')return true;if(o.type==='barrier'&&jumpTime>.16)return false;if(o.type==='sign'&&slideTime>.15)return false;return true}
 function update(dt){clock+=dt;playerX+=(playerLane-playerX)*Math.min(1,dt*12);distance+=dt*(24+speed*34);speed=Math.min(.78,.31+distance/5200);spawnTimer-=dt;if(spawnTimer<=0){spawn();spawnTimer=Math.max(1.05,1.5-speed*.38)+rand(0,.2)}
-const airborne=jumpTime>0;jumpTime=Math.max(0,jumpTime-dt);if(airborne&&jumpTime===0)jumpCount=0;slideTime=Math.max(0,slideTime-dt);magnetTime=Math.max(0,magnetTime-dt);shieldTime=Math.max(0,shieldTime-dt);shake=Math.max(0,shake-dt);
+const airborne=jumpTime>0;jumpTime=Math.max(0,jumpTime-dt);if(airborne&&jumpTime===0)jumpCount=0;slideTime=Math.max(0,slideTime-dt);magnetTime=Math.max(0,magnetTime-dt);shieldTime=Math.max(0,shieldTime-dt);shake=Math.max(0,shake-dt);if(magnetTime>0)$('status').textContent='MAGNET ACTIVE · '+Math.ceil(magnetTime)+'s';else if(shieldTime>0)$('status').textContent='SHIELD READY';else if(active)$('status').textContent='CLASSIC RUN · DOUBLE JUMP';
 for(const o of objects)o.z+=speed*dt;
 let warning=objects.filter(o=>!o.done&&['train','barrier','sign'].includes(o.type)&&o.z>.54&&o.z<.91&&Math.abs(o.lane-playerX)<1.05).sort((a,b)=>b.z-a.z)[0];
 const warningNow=warning?(warning.type==='train'?'TRAIN AHEAD':warning.type==='barrier'?'JUMP BARRIER':'SLIDE SIGN'):'';
 if(warningNow!==warningText){warningText=warningNow;$('warning').textContent=warningNow?'⚠ '+warningNow:'';$('warning').classList.toggle('show',!!warningNow)}
 for(const o of objects){if(o.done||o.z<.88||o.z>1.03)continue;if(!collision(o))continue;
 if(o.type==='coin'){o.done=true;coins++;addBurst(laneX(o.lane,o.z),roadY(o.z),COLORS.gold,6);beep(760+Math.min(coins,8)*35,.045);continue}
-if(o.type==='magnet'||o.type==='shield'){o.done=true;addBurst(laneX(o.lane,o.z),roadY(o.z),COLORS.mint,12);$('status').textContent=o.type==='magnet'?'MAGNET PICKUP!':'SHIELD PICKUP!';beep(920,.12);continue}
+if(o.type==='magnet'||o.type==='shield'){o.done=true;if(o.type==='magnet')magnetTime=8;else shieldTime=9;addBurst(laneX(o.lane-1,o.z),roadY(o.z),o.type==='magnet'?COLORS.mint:COLORS.blue,12);$('status').textContent=o.type==='magnet'?'MAGNET ACTIVE · 8 SEC':'SHIELD ACTIVE · NEXT HIT BLOCKED';beep(920,.12);vibrate(18);continue}
 o.done=true;if(shieldTime>0){shieldTime=0;addBurst(laneX(o.lane-1,o.z),roadY(o.z),COLORS.mint,16);$('status').textContent='SHIELD BLOCKED A HIT';beep(330,.16,'triangle');vibrate(25);continue}shake=.22;finish(o.type==='train'?'HIT A TRAIN':o.type==='barrier'?'MISSED THE JUMP':'MISSED THE SLIDE');return}
 objects=objects.filter(o=>!o.done&&o.z<1.13);
 for(const p of sparks){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=180*dt;p.life-=dt}sparks=sparks.filter(p=>p.life>0);
@@ -147,7 +148,7 @@ function drawPlayer(){const x=laneX(playerX-1,.91),base=playerY(),y=base;ctx.sav
 function key(e){const map={ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right',ArrowUp:'jump',w:'jump',ArrowDown:'slide',s:'slide',' ':'jump'};if(map[e.key]){e.preventDefault();action(map[e.key])}if(e.key==='Escape'&&active)pause()}
 addEventListener('keydown',key);
 document.querySelectorAll('[data-action]').forEach(b=>{b.addEventListener('pointerdown',e=>{e.preventDefault();action(b.dataset.action)})});
-stage.addEventListener('pointerdown',e=>{swipe={x:e.clientX,y:e.clientY}});
+stage.addEventListener('pointerdown',e=>{swipe={x:e.clientX,y:e.clientY};try{stage.setPointerCapture(e.pointerId)}catch{}});
 stage.addEventListener('pointerup',e=>{if(!swipe)return;const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y;if(Math.max(Math.abs(dx),Math.abs(dy))>26){if(Math.abs(dx)>Math.abs(dy))action(dx<0?'left':'right');else action(dy<0?'jump':'slide')}swipe=null});
 stage.addEventListener('pointercancel',()=>swipe=null);
 $('mainButton').addEventListener('click',()=>{if(paused)resume();else start()});
@@ -157,7 +158,7 @@ $('soundButton').addEventListener('click',()=>{soundOn=!soundOn;persist('sound',
 $('vibeButton').addEventListener('click',()=>{vibeOn=!vibeOn;persist('vibe',vibeOn?'on':'off');$('vibeButton').textContent=vibeOn?'♧ VIBRATION ON':'♧ VIBRATION OFF';vibrate(15)});
 $('fullscreenButton').addEventListener('click',async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen?.();else await document.exitFullscreen?.()}catch{}});
 document.addEventListener('fullscreenchange',()=>setTimeout(resize,80));
-addEventListener('blur',()=>{if(active)pause()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&active)pause()});
+addEventListener('blur',()=>{if(active)pause()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&active)pause()});if(window.visualViewport)visualViewport.addEventListener('resize',()=>requestAnimationFrame(resize));
 $('soundButton').textContent=soundOn?'♫ SOUND ON':'♫ SOUND OFF';$('vibeButton').textContent=vibeOn?'♧ VIBRATION ON':'♧ VIBRATION OFF';
 reset();resize();
 })();
