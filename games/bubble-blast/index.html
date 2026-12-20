@@ -331,16 +331,19 @@
   }
 
   function placeAt(r, c) {
-    set(r, c, proj ? proj.c : cur);
+    var landedColor = proj ? proj.c : cur;
+    var landedPower = proj ? proj.power : null;
+    set(r, c, landedColor);
     cur = next; next = pickColor();
     proj = null; flying = false;
     spawnAnim = 1;
     sfx.snap();
-    if (proj && proj.power) applyPower(r, c, proj.power);
+    if (landedPower) applyPower(r, c, landedPower);
     else resolve(r, c);
     level = 1 + Math.floor(score / 500);
     if (shots > 0 && shots % Math.max(4, ADD_EVERY - Math.floor((level - 1) / 2)) === 0) addRow();
     updateHud();
+    updatePowerButtons();
     checkDeath();
   }
 
