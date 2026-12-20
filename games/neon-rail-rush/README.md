@@ -1,39 +1,48 @@
 # Neon Rail Rush — Game 026
 
-A standalone, mobile-first endless runner for Arcade Lab.
+A standalone, mobile-first endless runner for Arcade Lab. The game is built with HTML, CSS, Canvas and JavaScript and is hosted on GitHub Pages.
 
-## How to play
-- Switch between the three rail lanes to avoid trains.
-- Jump over low barriers.
-- Slide under overhead signs.
-- Collect coins, build a timed streak combo (up to ×5), and grab magnet power-ups that attract nearby coins for seven seconds.
-- Pick up a temporary shield to absorb one collision.
-- Survive as the pace gradually increases and beat your best distance.
+## Game modes
+
+| Mode | Rules | Ranking |
+|---|---|---|
+| Classic | Endless balanced run with gradually increasing speed | Ranked |
+| Time Attack | Survive for 60 seconds and maximize distance | Separate ranked record |
+| Survival | Faster pace and tighter obstacle spacing | Separate ranked record |
+| Zen Run | Relaxed pace; obstacles do not end the run | Unranked |
+
+Each ranked mode keeps its own best distance and local top-run list. Zen and cheat-enabled runs are excluded from ranked records.
 
 ## Controls
-- **Mobile:** swipe left/right/up/down on the playfield, or use the large on-screen controls.
-- **Keyboard:** Left/Right or A/D to change lanes; Up/W/Space to jump; Down/S to slide.
-- Pause, restart, sound, and fullscreen controls are available below the playfield.
-- Cycle through four environments and five runner skins; skins unlock through lifetime coin milestones.
+
+- **Touch:** swipe left/right to change lanes, swipe up to jump, swipe down to slide.
+- **On-screen controls:** LEFT, JUMP, SLIDE, RIGHT.
+- **Keyboard:** Arrow keys or WASD; Space jumps; Escape pauses.
+- **Double jump:** tap jump again while airborne.
+- **Pause:** use the pause control or switch away from the page.
 
 ## Game systems
-- Endless obstacle and coin spawning with changing lane combinations.
-- Smooth lane transitions, jump arcs and separate jump/slide timing windows.
-- Seven-second coin magnet with an on-screen power-up indicator.
-- Nine-second shield pickup that protects against one obstacle collision.
-- Timed coin streaks with a visible multiplier and bonus distance scoring.
-- Four visual environments: Neon City, Sunset Line, Cyber Tunnel and Aurora Express.
-- Five unlockable runner looks, saved across sessions.
-- Daily 35-coin challenge and persistent achievements for milestones, power-ups and combos.
-- Haptic feedback on supported mobile devices, coin/power-up particle bursts and collision feedback.
-- Safe-area spacing, portrait and landscape layouts, fullscreen support and swipe-cancel handling.
-- Animated runner legs and a richer neon rail-city backdrop.
-- Distance, coin count, lifetime coins, achievements and locally saved best distance.
-- Local top-five run leaderboard stored on the player's device.
-- Synthesized sound effects with a sound toggle.
-- Responsive canvas rendering and visibility auto-pause.
 
-## Run locally
-Open `index.html` in a modern browser or serve the repository as a static site.
+- Three-lane procedural track and obstacle waves.
+- Trains, jump barriers, slide signs, coins, magnet and shield pickups.
+- Obstacle approach warnings, starting collision grace and shield protection.
+- Combo scoring, daily coin challenge, achievements and unlockable runner palettes.
+- Four visual environments, sound and vibration preferences.
+- Local career statistics, per-mode personal bests and local leaderboards.
+- Fullscreen support and responsive portrait/landscape layouts.
+- Optional cheat console; cheat runs are unranked.
 
-No external libraries, paid APIs, accounts or downloads are required.
+## Local data and privacy
+
+Progress and preferences are stored in browser localStorage. They are specific to the current browser/device and are not synchronized between devices. Clearing browser site data resets local progress. The game does not require an account, server, paid API or online backend.
+
+## Project constraints
+
+- Static HTML/CSS/Canvas/JavaScript.
+- GitHub Pages hosting.
+- No paid services, external game APIs or backend dependency.
+- Designed for touch-first mobile play while retaining desktop keyboard controls.
+
+## Quality status
+
+The source is syntax-checked after code changes. A source-level review covers obstacle pacing, mode-specific scoring, local-data recovery and responsive controls. Real-device playtesting (Android touch input, sustained frame rate, collision feel, audio and vibration) must still be completed before describing the game as fully QA-approved.
