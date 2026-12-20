@@ -81,7 +81,13 @@
     padding: 4px 14px; border-radius: 999px; animation: pulse 1s ease-in-out infinite;
   }
   @keyframes pulse { 0%,100% { transform: scale(1) } 50% { transform: scale(1.08) } }
-  .footer {
+  .powerbar{width:min(480px,100%);display:flex;gap:8px;margin:10px auto 0}
+.power-btn{flex:1;min-width:0;padding:9px 4px;border-radius:11px;background:#14243a;color:#eaf1ff;border:1px solid #ffffff20;box-shadow:0 3px 0 #080d17;font-size:11px;line-height:1.35}
+.power-btn strong{display:block;color:#c6ff4d;font-size:12px}
+.power-btn:disabled{opacity:.35;filter:grayscale(1)}
+.power-btn.selected{border:1px solid #c6ff4d;box-shadow:0 0 0 2px #c6ff4d35,0 3px 0 #080d17}
+#pause-btn{position:absolute;top:108px;right:12px;width:44px;height:40px;padding:0;border-radius:10px;background:#101a2b;color:#fff;border:1px solid #ffffff25;z-index:5}
+.footer {
     margin-top: 14px; color: rgba(255,255,255,.55); font-size: 12px;
     text-align: center; line-height: 1.9; max-width: 480px;
   }
@@ -123,9 +129,10 @@
   <canvas id="game" width="480" height="640"></canvas>
   <div class="hud">
     <div class="hud-item"><small data-i18n="bubbleShooter.hudScore">SCORE</small><span id="hud-score">0</span></div>
-    <div class="hud-item"><small data-i18n="bubbleShooter.hudBest">BEST</small><span id="hud-best">0</span></div>
+    <div class="hud-item"><small>BEST</small><span id="hud-best">0</span></div><div class="hud-item"><small>LEVEL</small><span id="hud-level">1</span></div><div class="hud-item"><small>COMBO</small><span id="hud-combo">×1</span></div>
   </div>
-  <button id="mute-btn" data-i18n-title="common.toggleSound" title="Toggle sound">🔊</button>
+  <button id="mute-btn" title="Toggle sound">🔊</button>
+  <button id="pause-btn" title="Pause game" aria-label="Pause game">Ⅱ</button>
 
   <div class="overlay" id="start-overlay">
     <div class="icon-big">🫧</div>
@@ -134,6 +141,8 @@
     <div class="best" id="start-best"></div>
     <div class="btn-row"><button class="btn-primary" id="btn-start" data-i18n="common.start">START</button></div>
   </div>
+
+  <div class="overlay hidden" id="pause-overlay"><div class="icon-big">⏸️</div><div class="over-title">GAME PAUSED</div><div class="tip">Take a breather. Your run is waiting.</div><div class="btn-row"><button class="btn-primary" id="btn-resume">RESUME</button><button class="btn-ghost" id="btn-quit">QUIT RUN</button></div></div>
 
   <div class="overlay hidden" id="over-overlay">
     <div class="medal" id="medal">🥉</div>
@@ -147,6 +156,11 @@
       <button class="btn-ghost" id="btn-share" data-i18n="common.shareScore">SHARE SCORE</button>
     </div>
   </div>
+</div>
+<div class="powerbar" aria-label="Power-ups">
+<button class="power-btn" id="power-bomb"><strong>💣 BOMB <span>2</span></strong>Blast nearby bubbles</button>
+<button class="power-btn" id="power-rainbow"><strong>🌈 RAINBOW <span>2</span></strong>Match any colour</button>
+<button class="power-btn" id="power-lightning"><strong>⚡ LIGHTNING <span>2</span></strong>Clear a full row</button>
 </div>
 
 <div class="footer arcade-credit"><span>ARCADE LAB EDITION</span><span>Original game concept and code adapted from <a href="https://github.com/mashukui/web-games" target="_blank" rel="noopener">mashukui</a> under the MIT License.</span><a href="../../">← Back to Arcade Lab</a></div>
@@ -209,7 +223,7 @@
   });
 
   // ===== State =====
-  var STATE = { READY: 0, PLAYING: 1, OVER: 2 };
+  var STATE = { READY: 0, PLAYING: 1, OVER: 2, PAUSED: 3 };
   var state = STATE.READY;
   var BEST_KEY = 'bubble_shooter_best_v1';
   var best = parseInt(localStorage.getItem(BEST_KEY) || '0', 10) || 0;
@@ -220,6 +234,7 @@
   var COLORS = ['#ff5d6c', '#ffc247', '#59d17e', '#4a90ff', '#b56cff', '#33d6d6'];
 
   var grid, parity, ang, shooterX, cur, next, proj, flying, shots, score, deadKey, shake, popFx, spawnAnim;
+  var level = 1, combo = 0, powerMode = null, powerCharges = { bomb: 2, rainbow: 2, lightning: 2 };
 
   function off(r) { return (r + parity) & 1; }
   function rowLen(r) { return off(r) ? COLS - 1 : COLS; }
@@ -265,6 +280,7 @@
     ang = 0; shooterX = W / 2;
     proj = null; flying = false; shots = 0; score = 0;
     deadKey = ''; shake = 0; popFx = []; spawnAnim = 0;
+    level = 1; combo = 0; powerMode = null; powerCharges = { bomb: 2, rainbow: 2, lightning: 2 }; updatePowerButtons();
     cur = pickColor(); next = pickColor();
     updateHud();
   }
@@ -283,6 +299,8 @@
   function updateHud() {
     document.getElementById('hud-score').textContent = score;
     document.getElementById('hud-best').textContent = best;
+    document.getElementById('hud-level').textContent = level;
+    document.getElementById('hud-combo').textContent = '×' + Math.max(1, combo);
   }
 
   var overOverlay = document.getElementById('over-overlay');
@@ -306,7 +324,8 @@
   function fire() {
     if (state === STATE.READY) { startGame(); return; }
     if (state !== STATE.PLAYING || flying) return;
-    proj = { x: shooterX, y: SHOOTER_Y, c: cur, vx: Math.sin(ang), vy: -Math.cos(ang) };
+    proj = { x: shooterX, y: SHOOTER_Y, c: cur, vx: Math.sin(ang), vy: -Math.cos(ang), power: powerMode };
+    if (powerMode) { powerCharges[powerMode]--; powerMode = null; updatePowerButtons(); }
     flying = true; shots++;
     sfx.fire();
   }
@@ -317,8 +336,11 @@
     proj = null; flying = false;
     spawnAnim = 1;
     sfx.snap();
-    resolve(r, c);
-    if (shots > 0 && shots % ADD_EVERY === 0) addRow();
+    if (proj && proj.power) applyPower(r, c, proj.power);
+    else resolve(r, c);
+    level = 1 + Math.floor(score / 500);
+    if (shots > 0 && shots % Math.max(4, ADD_EVERY - Math.floor((level - 1) / 2)) === 0) addRow();
+    updateHud();
     checkDeath();
   }
 
@@ -386,13 +408,14 @@
 
   function resolve(r0, c0) {
     var group = sameGroup(r0, c0);
-    if (group.length < 3) return;
+    if (group.length < 3) { combo = 0; updateHud(); return; }
+    combo = Math.min(9, combo + 1);
     for (var i = 0; i < group.length; i++) {
       var r = group[i][0], c = group[i][1];
       popFx.push({ x: cellX(r, c), y: cellY(r), c: get(r, c), life: 1 });
       set(r, c, 0);
     }
-    score += group.length * 10;
+    score += group.length * 10 * Math.max(1, combo);
     sfx.pop(group.length);
 
     var fl = floaters();
@@ -401,7 +424,7 @@
       popFx.push({ x: cellX(r2, c2), y: cellY(r2), c: get(r2, c2), life: 1, fall: 1 });
       set(r2, c2, 0);
     }
-    if (fl.length) { score += fl.length * 20; sfx.drop(); }
+    if (fl.length) { score += fl.length * 20 * Math.max(1, combo); sfx.drop(); }
 
     // 整行清空 → 上面没球的空行直接删掉，别让它们白占高度
     while (grid.length > 1 && grid[0].every(function (v) { return !v; })) {
@@ -410,6 +433,54 @@
     trimRows();
     updateHud();
   }
+
+  function applyPower(r, c, kind) {
+    if (kind === 'rainbow') {
+      var counts = {}, nb = neighbors(r, c);
+      for (var i = 0; i < nb.length; i++) { var v = get(nb[i][0], nb[i][1]); if (v) counts[v] = (counts[v] || 0) + 1; }
+      var chosen = cur, max = 0;
+      Object.keys(counts).forEach(function(k){ if(counts[k] > max){max=counts[k];chosen=parseInt(k,10);} });
+      set(r,c,chosen); resolve(r,c); return;
+    }
+    if (kind === 'bomb') {
+      var removed = 0;
+      for (var rr = Math.max(0,r-2); rr <= Math.min(grid.length-1,r+2); rr++) {
+        for (var cc = 0; cc < rowLen(rr); cc++) {
+          var dx = cellX(rr,cc)-cellX(r,c), dy = cellY(rr)-cellY(r);
+          if (dx*dx+dy*dy <= (R*2.25)*(R*2.25) && get(rr,cc)) {
+            popFx.push({x:cellX(rr,cc),y:cellY(rr),c:get(rr,cc),life:1}); set(rr,cc,0); removed++;
+          }
+        }
+      }
+      score += removed * 25; combo = removed ? Math.min(9,combo+1) : 0;
+      sfx.pop(removed); var falling = floaters();
+      for(var j=0;j<falling.length;j++){var fr=falling[j][0],fc=falling[j][1];popFx.push({x:cellX(fr,fc),y:cellY(fr),c:get(fr,fc),life:1,fall:1});set(fr,fc,0);score+=20;}
+      updateHud(); trimRows(); return;
+    }
+    if (kind === 'lightning') {
+      var cleared = 0, row = grid[r] || [];
+      for (var cc2=0; cc2<row.length; cc2++) if(row[cc2]) {popFx.push({x:cellX(r,cc2),y:cellY(r),c:row[cc2],life:1});row[cc2]=0;cleared++;}
+      score += cleared*20; combo = cleared ? Math.min(9,combo+1) : 0;
+      var fl2=floaters();
+      for(var k=0;k<fl2.length;k++){var ar=fl2[k][0],ac=fl2[k][1];popFx.push({x:cellX(ar,ac),y:cellY(ar),c:get(ar,ac),life:1,fall:1});set(ar,ac,0);score+=20;}
+      sfx.drop(); trimRows(); updateHud();
+    }
+  }
+  function updatePowerButtons() {
+    ['bomb','rainbow','lightning'].forEach(function(kind){
+      var btn=document.getElementById('power-'+kind); if(!btn) return;
+      btn.disabled = powerCharges[kind] <= 0 || state !== STATE.PLAYING || flying;
+      btn.classList.toggle('selected', powerMode === kind);
+      var count=btn.querySelector('strong span'); if(count) count.textContent=powerCharges[kind];
+    });
+  }
+  function selectPower(kind) {
+    if(state !== STATE.PLAYING || flying || powerCharges[kind] <= 0) return;
+    powerMode = powerMode === kind ? null : kind; updatePowerButtons();
+  }
+  ['bomb','rainbow','lightning'].forEach(function(kind){
+    document.getElementById('power-'+kind).addEventListener('click',function(){selectPower(kind);});
+  })
 
   function trimRows() {
     while (grid.length > 1) {
@@ -457,12 +528,20 @@
 
   function startGame() {
     reset(); state = STATE.PLAYING;
+    updatePowerButtons();
     startOverlay.classList.add('hidden');
     overOverlay.classList.add('hidden');
   }
   function retry() { startGame(); }
   document.getElementById('btn-start').addEventListener('click', startGame);
   document.getElementById('btn-retry').addEventListener('click', retry);
+  var pauseOverlay=document.getElementById('pause-overlay');
+  function pauseGame(){if(state!==STATE.PLAYING)return;state=STATE.PAUSED;pauseOverlay.classList.remove('hidden');updatePowerButtons();}
+  function resumeGame(){if(state!==STATE.PAUSED)return;state=STATE.PLAYING;pauseOverlay.classList.add('hidden');last=performance.now();updatePowerButtons();}
+  document.getElementById('pause-btn').addEventListener('click',pauseGame);
+  document.getElementById('btn-resume').addEventListener('click',resumeGame);
+  document.getElementById('btn-quit').addEventListener('click',function(){state=STATE.READY;pauseOverlay.classList.add('hidden');startOverlay.classList.remove('hidden');reset();updatePowerButtons();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(state===STATE.PLAYING)pauseGame();else if(state===STATE.PAUSED)resumeGame();}});
 
   // ===== Update =====
   function update(dt) {
@@ -650,6 +729,7 @@
   document.addEventListener('visibilitychange', function () { last = performance.now(); });
 
   reset();
+  updatePowerButtons();
   requestAnimationFrame(loop);
 })();
 </script>
