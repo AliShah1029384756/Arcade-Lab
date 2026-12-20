@@ -6,7 +6,8 @@ This checklist distinguishes source-level checks from real-device checks. Do not
 
 - [x] JavaScript parses without syntax errors after build 1.6.0 updates.
 - [x] No duplicate HTML IDs or unresolved JavaScript DOM ID references in the source.
-- [x] Animated aurora, speed streaks, arena vignette and runner limb motion are integrated.
+- [x] Animated aurora, speed streaks, arena vignette, runner lean/limb motion and distinct environment landmarks are integrated.
+- [x] Active Magnet and Shield states render distinct pulsing player-field effects.
 - [x] Daily 35-coin challenge grants a one-time +50 bonus coins reward and persists completion by date.
 - [x] 10-coin and 25-coin run milestones award achievements.
 
