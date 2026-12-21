@@ -38,6 +38,7 @@ Arcade Lab is a mobile-first, same-device party and mini-game collection inspire
 | Rapid Roll | Added; browser QA pending | 1 |
 | Car Parking Challenge | Added; browser QA pending | 1 |
 | Neon Rail Rush | Added; browser QA pending | 1 |
+| Fruit Frenzy | Added; browser QA pending | 1 |
 
 ## Planned collection
 
