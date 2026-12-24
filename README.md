@@ -65,6 +65,11 @@ The site is published at:
 
 https://alishah1029384756.github.io/Arcade-Lab/
 
+## Documentation
+
+- [28-game QA and documentation register](https://github.com/AliShah1029384756/portfolio/blob/main/docs/ARCADE_LAB_QA_MASTER_REGISTER.md)
+- [Parent platform source audit](https://github.com/AliShah1029384756/portfolio/blob/main/docs/repositories/arcade-lab.md)
+
 ## Built with
 
 HTML · CSS · JavaScript · Canvas · Web Audio API
