@@ -1,143 +1,153 @@
 # Arcade Lab — Game Collection Roadmap
 
-Arcade Lab is a mobile-first, same-device party and mini-game collection inspired by the simplicity of *2 Player Games: The Challenge*. Every title should feel like a finished, independently playable game — not a placeholder or rushed prototype.
+**Last reconciled:** 24 December 2026  
+**Live collection:** [Play Arcade Lab](https://alishah1029384756.github.io/Arcade-Lab/)  
+**Repository:** [GitHub](https://github.com/AliShah1029384756/Arcade-Lab)
+
+Arcade Lab is a free, mobile-first browser game collection. Each title should feel like a complete, independently playable experience rather than a placeholder or rushed prototype.
 
 ## Collection principles
 
-- **Same-device first:** prioritize local 2-player, shared-screen or turn-based play.
-- **Solo where it fits:** keep great single-player arcade games as part of the wider shelf.
-- **Mobile-first controls:** large touch targets and intuitive tap/drag/hold/swipe.
-- **Complete game loops:** clear instructions, start/restart, pause where suitable, scoring, win/loss states and rematch.
-- **Quality over release count:** test each game on desktop and mobile before marking it ready.
-- **No unnecessary accounts or paid services:** static browser games with local-only settings and best scores.
+- **Same-device first:** prioritize local two-player, shared-screen or turn-based play where the concept supports it.
+- **Solo games belong:** include strong single-player arcade, puzzle and skill experiences.
+- **Mobile-first controls:** use comfortable touch targets and intuitive tap, drag, hold or swipe interactions.
+- **Complete game loops:** provide clear instructions, start/restart, pause where suitable, scoring and clear win/loss states.
+- **Quality over quantity:** preserve stable games; make improvements when there is a clear user benefit.
+- **Free and lightweight:** avoid unnecessary accounts, paid services or backend dependencies.
 
-## Current collection
+## Current implemented collection — 28 games
 
-| Game | Status | Players |
-|---|---|---:|
-| Air Hockey | Existing playable release | 1–2 |
-| Neon Snake | Existing playable release | 1 |
-| Brick Breaker | Existing playable release | 1 |
-| Space Invaders | Existing playable release | 1 |
-| Connect Four | Existing playable release; AI/UX upgrades added | 1–2 |
-| Ping Pong | Added; browser QA pending | 1–2 |
-| Tic Tac Toe | Added; browser QA pending | 1–2 |
-| Penalty Shootout | Added; browser QA pending | 1–2 |
-| 2048 | Added; browser QA pending | 1 |
-| Word Quest | Added; browser QA pending | 1 |
-| Minesweeper | Added; browser QA pending | 1 |
-| Memory Match | Added; browser QA pending | 1 |
-| Sky Hopper | Added; browser QA pending | 1 |
-| Sudoku | Added; browser QA pending | 1 |
-| Sliding Puzzle | Added; browser QA pending | 1 |
-| Sumo Showdown | Added; browser QA pending | 1–2 |
-| Sling Puck | Added; browser QA pending | 1–2 |
-| Pixel Jumper | Added; browser QA pending | 1 |
-| Neon Maze | Added; browser QA pending | 1 |
-| Traffic Racer | Added; browser QA pending | 1 |
-| Rapid Roll | Added; browser QA pending | 1 |
-| Car Parking Challenge | Added; browser QA pending | 1 |
-| Neon Rail Rush | Added; browser QA pending | 1 |
-| Fruit Frenzy | Added; browser QA pending | 1 |
+All 28 titles below have a game folder, a dedicated README and an individual source-audit record. The user has personally checked the games and confirms they run. This is a basic collection-level playability confirmation; it is not a formal per-game certification of every edge case, browser, device, accessibility path or performance condition.
 
-## Planned collection
+| # | Game | Category | Players / mode |
+|---:|---|---|---|
+| 1 | Air Hockey | Sports | Solo vs CPU or local 2-player |
+| 2 | Neon Snake | Arcade | Solo |
+| 3 | Brick Breaker | Arcade | Solo |
+| 4 | Space Invaders | Arcade | Solo |
+| 5 | Connect Four | Think & Strategy | CPU or local 2-player |
+| 6 | Ping Pong | Sports | Solo vs CPU or local 2-player |
+| 7 | Tic Tac Toe | Think & Strategy | CPU or local 2-player |
+| 8 | Penalty Shootout | Sports | CPU or local 2-player |
+| 9 | 2048 | Think & Strategy | Solo |
+| 10 | Word Quest | Think & Strategy | Solo |
+| 11 | Minesweeper | Think & Strategy | Solo |
+| 12 | Memory Match | Think & Strategy | Solo |
+| 13 | Sky Hopper | Arcade | Solo |
+| 14 | Sudoku | Think & Strategy | Solo |
+| 15 | Sliding Puzzle | Think & Strategy | Solo |
+| 16 | Sumo Showdown | Sports | CPU or local 2-player |
+| 17 | Reflex Race | Sports | CPU or local 2-player |
+| 18 | Sling Puck | Sports | CPU or local 2-player |
+| 19 | Traffic Racer | Arcade | Solo |
+| 20 | Bounce Quest | Arcade | Solo |
+| 21 | Space Impact | Arcade | Solo |
+| 22 | Pixel Jumper | Arcade | Solo |
+| 23 | Neon Maze | Think & Strategy | Solo |
+| 24 | Rapid Roll | Arcade | Solo |
+| 25 | Car Parking Challenge | Arcade | Solo |
+| 26 | Neon Rail Rush | Arcade | Solo |
+| 27 | Bubble Blast | Think & Strategy | Solo |
+| 28 | Fruit Frenzy | Arcade | Solo |
 
-### 0. Endless & Nokia-inspired Classics
-- Traffic Racer ✓ — endless highway driving, traffic dodging, overtakes and nitro.
-- Rapid Roll ✓ — Nokia-inspired endless rolling survival across a procedurally generated broken track.
-- Bounce Quest ✓ — three-stage bouncing-ball platform adventure with collectibles and hazards.
-- Space Impact ✓ — side-scrolling space shooter with escalating waves, heavy enemies and energy pickups.
-- Pixel Jumper ✓ — endless vertical platform climbing with auto-bounce, moving platforms and gems.
-- Neon Maze ✓ — five timed labyrinths with collectible orbs and locked exits.
-- Bounce-style Adventure — bouncing-ball platform adventure.
-- Space Impact-style Shooter — mobile-friendly space combat and enemy waves.
-- Pixel Jumper ✓
-- Neon Maze ✓
-- Snake Evolution — expanded survival/progression variant of the classic.
-- Car Parking ✓ — five precision parking courses with steering, reverse and obstacle avoidance.
-- Neon Rail Rush ✓ — three-lane endless runner with trains, jump/slide obstacles, coins and rising speed.
+### Category totals
+
+| Category | Count |
+|---|---:|
+| Arcade | 12 |
+| Think & Strategy | 10 |
+| Sports | 6 |
+| **Total** | **28** |
+
+## Future ideas — not part of the current 28-game count
+
+These are concepts only. They must not be described as implemented, playable or scheduled until development actually begins.
+
+### Arcade and endless
+
+- Snake Evolution — a genuinely expanded survival/progression variant.
 - Bike Racing — traffic and stunt-focused riding.
 - Pinball — score-chasing physics arcade.
+- Fruit Merge.
+- Maze Paint.
+- Brainrot / Animal Stack.
 
+### Quick duels and party games
 
-### 1. Quick Duel
-- Ping Pong ✓
-- Tic Tac Toe ✓
-- Penalty Shootout ✓
-- Sumo ✓
-- Reflex Race
-- Target Practice
-- Hungry Hippos
-- Oops
-- Throw (timing-based target challenge)
+- Target Practice.
+- Hungry Hippos-inspired original physics game.
+- Timing-based throw challenge.
+- Oops / surprise-reaction mini-game.
+- 2-player Snakes / Lightcycle.
 
-### 2. Sports & Physics
-- Sling Puck ✓
-- Pool / Mini Billiards
-- Mini Golf
-- Golf (side-view precision)
-- Cup Pong
-- Spinner War
-- Crash It
-- Racing Cars
-- Slot Cars
-- Wheelie
-- Ball Run
-- Stampede
-- Road Dodge
+### Sports and physics
 
-### 3. Board & Brain
-- Connect Four ✓
-- 2048 ✓
-- Word Quest ✓
-- Minesweeper ✓
-- Memory Match ✓
-- Sudoku ✓
-- Sliding Puzzle ✓
-- Ultimate Tic Tac Toe
-- Chess
-- Reversi
-- 5 in a Row (Gomoku)
-- Barrier
-- Guess the Animal / Guess the Person
-- Shut the Box
-- Yazy Classic
-- Snakes and Ladders
-- Nuts and Bolts
+- Mini Golf.
+- Side-view Golf.
+- Cup Pong.
+- Spinner War.
+- Crash It.
+- Slot Cars.
+- Wheelie.
+- Ball Run.
+- Stampede.
+- Road Dodge.
 
-### 4. Arcade & Creative
-- Neon Snake ✓
-- Brick Breaker ✓
-- Space Invaders ✓
-- Sky Hopper ✓
-- 2-player Snakes / Lightcycle
-- Fruit Merge
-- Brainrot Stack / Animal Stack
-- Maze Paint
-- Sword Duels
+### Board and brain
 
-## Suggested build order
+- Ultimate Tic Tac Toe.
+- Reversi.
+- Five in a Row (Gomoku).
+- Barrier.
+- Guess the Animal / Guess the Person.
+- Shut the Box.
+- Yazy Classic.
+- Snakes and Ladders.
+- Nuts and Bolts.
 
-1. **Ping Pong** — shared-screen two-player controls. ✓
-2. **Tic Tac Toe** — quick turn-based title. ✓
-3. **Penalty Shootout** — asymmetric shooter/goalkeeper controls. ✓
-4. **Sumo Showdown** — charge-and-release physics ring-out duel. ✓
-5. **Reflex Race** — next Quick Duel title.
-6. **Sling Puck** — tactile drag-and-release physics. ✓
-7. **Pool** — deeper physics and turn-taking (next).
-8. Expand into Endless & Nokia-inspired Classics, beginning with Traffic Racer and Rapid Roll; then continue the original sports, duel and strategy sequence, including Pool.
+Pool / Mini Billiards and Chess are not committed projects; evaluate them only if they offer a worthwhile experience and fit the collection direction.
 
-## Release checklist
+## Development and release workflow
 
-A game is **Ready to Play** only when:
-- Core rules and win/loss/draw conditions work reliably.
-- Desktop and mobile controls both work with comfortable touch targets.
-- Pause/restart/rematch and turn handling behave correctly.
-- No stuck states, impossible moves or accidental double inputs.
-- Layout fits small screens and respects safe areas.
-- Instructions explain the controls and objective.
-- It has been tested in a real browser; untested behavior is clearly labelled.
+For each genuinely new game or substantial upgrade:
 
-## Scope note
+1. Define the objective, rules, scoring and win/loss conditions.
+2. Confirm the intended player mode and control scheme.
+3. Build a complete standalone experience that fits the Arcade Lab identity.
+4. Verify restart, pause, rematch, timers and state transitions where applicable.
+5. Check small-screen layout and touch interaction.
+6. Review keyboard access, focus, readable status and reduced-motion behavior where relevant.
+7. Check performance and browser-console errors.
+8. Add a source-accurate game README, attribution and central project audit.
+9. Record what was actually tested; do not mark untested behavior as passed.
+10. Publish only after the change is reviewed.
 
-This roadmap is the collection target, not a claim that every title is already built. Similar concepts should be kept distinct only when their mechanics offer a genuinely different experience.
+## Ready-to-play criteria
+
+A game may be labelled **Ready to Play** after evidence supports all relevant checks:
+
+- Core rules and win/loss/draw conditions behave correctly.
+- Intended desktop and mobile controls work with comfortable touch targets.
+- Pause, restart, rematch and turn handling behave correctly where applicable.
+- No reproducible stuck states, impossible moves or accidental repeated inputs remain.
+- Layout fits supported small screens and respects safe areas.
+- Instructions explain the objective and controls.
+- Real-browser checks have been performed and their environment/results recorded.
+
+The user's collection-level confirmation that games run is valuable evidence of basic playability, but does not replace this detailed release evidence.
+
+## Documentation and QA
+
+- [28-game QA Master Register](https://github.com/AliShah1029384756/portfolio/blob/main/docs/ARCADE_LAB_QA_MASTER_REGISTER.md)
+- [Parent platform source audit](https://github.com/AliShah1029384756/portfolio/blob/main/docs/repositories/arcade-lab.md)
+
+The register links all 28 game READMEs and individual source audits, and preserves source-level observations without presenting potential issues as confirmed live bugs.
+
+## Scope and maintenance rules
+
+- Keep the current 28-game inventory separate from future ideas.
+- Update the count and category totals whenever a game is added, removed or reclassified.
+- Do not duplicate completed titles in the future backlog.
+- Preserve existing working games; avoid redesigns or mechanics changes without a clear reason.
+- Keep Bubble Blast's upstream MIT attribution and license notice intact.
+- Record evidence and known limitations honestly.
