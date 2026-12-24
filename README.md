@@ -40,9 +40,18 @@ A growing collection of polished, free-to-play browser games — built for quick
 
 The homepage includes quick category filters. Supported titles show personal-best highlights using local device storage.
 
-## Collection direction
+## Collection overview
 
-Arcade Lab is a mobile-first, same-device mini-game collection. The long-term categories, planned games and release-quality checklist are tracked in [GAME-ROADMAP.md](./GAME-ROADMAP.md).
+The collection contains **28 playable game pages** across three categories:
+
+| Category | Games |
+|---|---:|
+| Arcade | 12 |
+| Think & Strategy | 10 |
+| Sports | 6 |
+| **Total** | **28** |
+
+Arcade Lab is a mobile-first, same-device mini-game collection. The user has checked the games and confirmed that they run. This confirms basic playability, not a formal pass for every edge case, device, browser, accessibility path or performance condition. See [GAME-ROADMAP.md](./GAME-ROADMAP.md) for the current collection, future ideas and release-quality standards.
 
 ## Project goals
 
