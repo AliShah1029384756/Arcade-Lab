@@ -18,6 +18,8 @@ A standalone top-down circuit-racing game prototype. It is intentionally distinc
 - Drift mode with stronger steering response, tyre smoke and fading skid marks.
 - Nitro and drift work with both keyboard and dedicated mobile hold controls.
 - Sequential checkpoint state starts with the start/finish sector registered, allowing a valid first lap.
+- Quick Race AI lap limit now uses the configured race lap count (fixes an undefined constant in the AI update loop).
+- Endless Drive keeps its remaining-time status visible during play.
 - Best lap saved locally using LocalStorage.
 - Acceleration, braking, reverse, speed-sensitive steering and passive drag.
 - Off-road slowdown and automatic recovery.
