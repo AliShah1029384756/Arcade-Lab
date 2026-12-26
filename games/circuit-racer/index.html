@@ -94,7 +94,7 @@ ctx.fillStyle='#ffffff99';ctx.font='600 12px system-ui';ctx.fillText(finished?'R
 }
 function update(dt){
 if(countdown>0){countdown-=dt;if(countdown<=0){countdown=0;raceStart=performance.now();lapStart=raceStart;beep(720,.16)}return}if(finished)return;
-boosting=!!keys.nitro&&nitro>0&&car.v>35;drifting=!!keys.drift&&Math.abs(car.v)>105;
+const wasBoosting=boosting;boosting=!!keys.nitro&&nitro>0&&car.v>35;drifting=!!keys.drift&&Math.abs(car.v)>105;if(boosting&&!wasBoosting)beep(880,.055);
 if(boosting){nitro=Math.max(0,nitro-34*dt);car.v+=(keys.accelerate?650:390)*dt}else{nitro=Math.min(100,nitro+12*dt);car.v+=(keys.accelerate?470:0)*dt}
 const brake=keys.brake?650:0;car.v-=brake*dt;
 if(!keys.accelerate&&!keys.brake)car.v*=Math.pow(.988,dt*60);
