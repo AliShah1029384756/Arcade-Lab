@@ -76,7 +76,7 @@ ctx.lineWidth=8;ctx.strokeStyle='#e6e7e3';ctx.beginPath();ctx.ellipse(0,0,OUTER_
 ctx.lineWidth=3;ctx.strokeStyle='#c6ff4d55';ctx.beginPath();ctx.ellipse(0,0,CENTER_X,CENTER_Y,0,0,Math.PI*2);ctx.stroke();
 ctx.restore();
 // start/finish stripe at the bottom of the circuit
-ctx.save();ctx.translate(0,CENTER_Y);ctx.rotate(0);const sw=54,sh=24;for(let row=0;row<4;row++)for(let col=0;col<8;col++){ctx.fillStyle=(row+col)%2?'#111827':'#f5f7ff';ctx.fillRect(-sw/2+col*sw/8,-sh/2+row*sh/4,sw/8,sh/4)}ctx.restore();
+ctx.save();ctx.translate(0,CENTER_Y);const sw=30,sh=OUTER_Y-INNER_Y;for(let row=0;row<28;row++)for(let col=0;col<2;col++){ctx.fillStyle=(row+col)%2?'#111827':'#f5f7ff';ctx.fillRect(-sw/2+col*sw/2,-sh/2+row*sh/28,sw/2,sh/28)}ctx.restore();
 drawCar(car.x,car.y,car.a);
 ctx.restore();
 const vignette=ctx.createRadialGradient(W/2,H/2,180,W/2,H/2,650);vignette.addColorStop(0,'#0000');vignette.addColorStop(1,'#0006');ctx.fillStyle=vignette;ctx.fillRect(0,0,W,H);
