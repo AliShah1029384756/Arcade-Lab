@@ -2,12 +2,15 @@
 
 A standalone top-down circuit-racing game prototype. It is intentionally distinct from **Traffic Racer** (three-lane endless highway driving) and **Car Parking Challenge** (precision parking).
 
-## Current build: Phase 3 — driving polish
+## Current build: Phase 4 — game modes
 
 - Modern top-down circuit visual with asphalt, kerbs, grass and a start/finish marking.
 - Custom Canvas-rendered player sports car and four coloured AI rivals.
 - AI rivals follow the oval circuit at different pace settings.
-- Three-lap race flow with a visual 3-2-1 countdown.
+- Three selectable modes: Quick Race, Time Trial and Endless Drive.
+- Quick Race: three laps against four AI rivals.
+- Time Trial: three solo laps focused on personal-best lap times.
+- Endless Drive: a 120-second solo session with unlimited laps.
 - Four sequential checkpoint sectors and lap validation.
 - Live lap counter and race-position indicator.
 - AI proximity collisions push the player car, reduce speed and create sparks.
@@ -42,10 +45,10 @@ A standalone top-down circuit-racing game prototype. It is intentionally distinc
 
 ## Next phases
 
-1. Driving QA: tune nitro recharge, drift grip, collision feel, lap validation and mobile ergonomics.
-2. Modes/content: Quick Race refinements, Time Trial, Endless Drive, Championship and additional tracks.
+1. Mode QA: verify mode switching, lap completion, the 120-second timer and personal-best storage.
+2. Content: additional tracks, difficulty settings and Championship mode.
 3. Final browser/device QA and integration into the Arcade Lab game shelf.
 
 ## QA status
 
-The JavaScript source passes a syntax compilation check after the Phase 3 changes. This is source-level validation only: actual lap completion, AI collisions, nitro/drift feel, touch controls, responsive layout, browser storage and live GitHub Pages behaviour still require hands-on browser/device gameplay testing. Treat this as a development build, not a finished release.
+The JavaScript source passes a syntax compilation check after the Phase 4 changes. This is source-level validation only: actual lap completion, mode switching, AI collisions, the Endless timer, nitro/drift feel, touch controls, responsive layout, browser storage and live GitHub Pages behaviour still require hands-on browser/device gameplay testing. Treat this as a development build, not a finished release.
