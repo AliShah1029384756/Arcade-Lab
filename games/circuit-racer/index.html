@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b16">
+<meta name="description" content="Race a proper circuit in Circuit Racer, a top-down arcade racing prototype from Arcade Lab.">
+<title>Circuit Racer — Arcade Lab</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../arcade-theme.css">
+<style>
+:root{color-scheme:dark;--bg:#080b16;--panel:#111a2b;--line:#35415c;--lime:#c6ff4d;--cyan:#51e7e0;--muted:#9ba6bd}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:#f5f7ff;font-family:"DM Sans",system-ui,sans-serif}body{min-height:100svh;padding:9px;overscroll-behavior:none}button{font:inherit;touch-action:none;cursor:pointer}.shell{width:min(100%,920px);margin:auto;display:flex;flex-direction:column;gap:10px}.top{display:flex;align-items:center;justify-content:space-between;gap:10px}.brand{display:flex;align-items:center;gap:9px;color:inherit;text-decoration:none}.brand img{width:38px;height:38px}.brand strong{display:block;font-size:12px;letter-spacing:.15em}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.12em}.pill{border:1px solid var(--line);border-radius:99px;padding:7px 10px;color:#aab7cc;font-size:9px;letter-spacing:.1em}.intro{text-align:center}.intro h1{font-family:"Barlow Condensed",Impact,sans-serif;font-size:clamp(38px,8vw,58px);line-height:.9;margin:3px 0 5px}.intro h1 span{color:var(--lime)}.intro p{margin:0;color:var(--muted);font-size:11px}.panel{border:1px solid var(--line);border-radius:16px;padding:10px;background:linear-gradient(145deg,#151f32,#0b1423);box-shadow:0 20px 60px #0006}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:9px}.stat{background:#0a1422;border:1px solid #293750;border-radius:9px;padding:7px 4px;text-align:center}.stat small{display:block;color:var(--muted);font-size:8px;letter-spacing:.12em}.stat b{display:block;font-size:clamp(15px,3.8vw,21px);font-variant-numeric:tabular-nums;margin-top:2px}.stat:nth-child(1) b{color:var(--lime)}.stat:nth-child(2) b{color:var(--cyan)}.arena{position:relative;width:min(100%,680px);aspect-ratio:4/5;margin:auto;border:1px solid #354760;border-radius:12px;overflow:hidden;background:#173522;touch-action:none}.arena canvas{display:block;width:100%;height:100%;touch-action:none}.overlay{position:absolute;inset:0;display:grid;place-items:center;padding:14px;background:#050914c9;backdrop-filter:blur(5px);z-index:2}.overlay.hidden{display:none}.modal{width:min(100%,340px);padding:20px 17px;text-align:center;border:1px solid #465773;border-radius:15px;background:linear-gradient(145deg,#1a2940,#101a2b);box-shadow:0 20px 55px #0009}.eyebrow{font-size:9px;color:var(--lime);letter-spacing:.2em;font-weight:900}.modal h2{font-family:"Barlow Condensed",Impact,sans-serif;text-transform:uppercase;font-size:34px;margin:8px 0 6px}.modal p{font-size:11px;color:#b0bad0;line-height:1.6;margin:0 0 14px}.btn{border:0;border-radius:8px;background:var(--lime);color:#10170a;font-weight:900;letter-spacing:.08em;padding:12px 20px;font-size:12px;min-height:44px;min-width:160px}.controls{display:grid;grid-template-columns:1fr 1fr;gap:9px;max-width:680px;margin:10px auto 0}.steer{display:flex;gap:8px}.drive{display:grid;grid-template-columns:1fr 1fr;gap:8px}.control{min-height:58px;flex:1;border:1px solid #40516c;border-radius:11px;background:linear-gradient(145deg,#1c2c43,#101a2b);color:#eaf1ff;font-size:10px;font-weight:900;letter-spacing:.08em;box-shadow:inset 0 1px #ffffff12;user-select:none;-webkit-user-select:none}.control span{display:block;font-size:18px;margin-bottom:2px}.control:active,.control.down{background:#293b27;border-color:var(--lime);color:var(--lime)}.actions{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin-top:9px}.actions button{border:1px solid #35415c;border-radius:8px;background:#0c1525;color:#bdc7d9;padding:9px 13px;font-size:10px;font-weight:800;min-height:38px}.help{text-align:center;color:#9ba6bd;font-size:10px;line-height:1.55;margin:8px 2px 0}.help b{color:#f5f7ff}.footer{text-align:center;color:#68758c;font-size:9px;letter-spacing:.12em;padding-bottom:6px}
+@media(min-width:760px){.layout{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:18px;align-items:center}.intro{text-align:left;padding:0 4px 8px}.intro p{max-width:420px}.side{padding:15px;border:1px solid #ffffff18;border-radius:14px;background:#111a2b}.side h2{font-size:14px;margin:0 0 7px}.side p,.side li{font-size:10px;color:var(--muted);line-height:1.65}.side ul{padding-left:16px}.arena{width:min(100%,600px)}}
+@media(max-width:390px){body{padding:6px}.panel{padding:7px}.control{min-height:52px}.stat{padding:5px 2px}.shell{gap:7px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="top"><a class="brand" href="../../"><img src="../../assets/brand/arcade-symbol.svg" alt=""><span><strong>ARCADE LAB</strong><small>PLAY · EXPLORE · REPEAT</small></span></a><span class="pill">NEW PROJECT · CIRCUIT RACING</span></header>
+<div class="layout">
+<section>
+<div class="intro"><h1>CIRCUIT <span>RACER</span></h1><p>A proper racing line. A proper circuit. Your first lap starts here.</p></div>
+<section class="panel" aria-label="Circuit Racer prototype">
+<div class="stats">
+<div class="stat"><small>SPEED</small><b id="speed">0 <small>KM/H</small></b></div>
+<div class="stat"><small>BEST LAP</small><b id="best">--:--</b></div>
+<div class="stat"><small>STATUS</small><b id="status">READY</b></div>
+<div class="stat"><small>TRACK</small><b>01</b></div>
+</div>
+<div class="arena" id="arena"><canvas id="game" aria-label="Top-down circuit racing game. Use steering and drive controls to move the car around the circuit."></canvas>
+<div class="overlay" id="overlay"><div class="modal"><div class="eyebrow">ARCADE LAB · PHASE 1 PROTOTYPE</div><h2 id="modalTitle">TAKE THE GRID</h2><p id="modalText">Drive a full circuit in a modern top-down racing view. Hold accelerate, steer through the corners and keep your car on the asphalt. AI rivals and lap competition arrive in the next phase.</p><button class="btn" id="start">START ENGINE</button></div></div></div>
+<div class="controls" aria-label="Driving controls">
+<div class="steer"><button class="control" data-key="left"><span>↶</span>STEER LEFT</button><button class="control" data-key="right"><span>↷</span>STEER RIGHT</button></div>
+<div class="drive"><button class="control" data-key="brake"><span>▼</span>BRAKE</button><button class="control" data-key="accelerate"><span>▲</span>ACCELERATE</button></div>
+</div>
+<div class="actions"><button id="pause">Ⅱ PAUSE</button><button id="restart">↻ RESTART</button><button id="sound">♫ SOUND ON</button></div>
+<p class="help"><b>Keyboard:</b> WASD / Arrow keys · <b>Mobile:</b> hold the controls<br>Stay on the road. Steering response builds with speed.</p>
+</section>
+</section>
+<aside class="side"><h2>PHASE 1 · FOUNDATION</h2><p>This first playable build focuses on the driving feel before race opponents and championship systems are added.</p><ul><li>Top-down circuit and camera follow</li><li>Acceleration, braking and steering</li><li>Speed-sensitive handling</li><li>Off-road slowdown and recovery</li><li>Touch + keyboard input</li><li>Local best-lap timing foundation</li></ul><p><b>Coming next:</b> AI opponents, checkpoints, lap validation and race positions.</p></aside>
+</div>
+<div class="footer">CIRCUIT RACER · PHASE 1 FOUNDATION · MOBILE + DESKTOP</div>
+</main>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id),canvas=$('game'),ctx=canvas.getContext('2d'),arena=$('arena');
+const W=800,H=1000,OUTER_X=1040,OUTER_Y=1370,INNER_X=610,INNER_Y=930,CENTER_X=(OUTER_X+INNER_X)/2,CENTER_Y=(OUTER_Y+INNER_Y)/2;
+let car={x:0,y:CENTER_Y,v:0,a:Math.PI,steer:0},keys={},running=false,paused=false,last=0,raf=0,offRoadTime=0,sound=true,audio=null,lapTime=0,best=0,lapStart=0,lapCrossed=false;
+try{best=Number(localStorage.getItem('arcadeLab.circuitRacer.best'))||0}catch{}
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function beep(f=360,d=.06){if(!sound)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=f;g.gain.value=.035;o.connect(g);g.connect(audio.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+d);o.stop(audio.currentTime+d)}catch(e){}}
+function resize(){const r=arena.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(r.width*d);canvas.height=Math.round(r.height*d);draw()}
+new ResizeObserver(resize).observe(arena);
+function onRoad(x,y){const q=Math.sqrt((x/OUTER_X)**2+(y/OUTER_Y)**2),inner=Math.sqrt((x/INNER_X)**2+(y/INNER_Y)**2);return q<=1.015&&inner>=.985}
+function resetCar(){car={x:0,y:CENTER_Y,v:0,a:Math.PI,steer:0};offRoadTime=0;lapTime=0;lapStart=performance.now();lapCrossed=false}
+function roundedRect(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
+function drawCar(x,y,a){ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.fillStyle='#0008';roundedRect(ctx,-16,-30,36,68,10);ctx.fill();ctx.translate(-2,-2);
+const body=ctx.createLinearGradient(-17,0,17,0);body.addColorStop(0,'#7e1018');body.addColorStop(.25,'#f0444c');body.addColorStop(.55,'#b91f2a');body.addColorStop(1,'#5d0c16');
+ctx.fillStyle=body;ctx.beginPath();ctx.moveTo(0,-35);ctx.quadraticCurveTo(12,-31,14,-19);ctx.lineTo(16,18);ctx.quadraticCurveTo(14,30,8,33);ctx.lineTo(-8,33);ctx.quadraticCurveTo(-14,30,-16,18);ctx.lineTo(-14,-19);ctx.quadraticCurveTo(-12,-31,0,-35);ctx.fill();
+ctx.fillStyle='#141d2b';roundedRect(ctx,-12,-17,24,24,7);ctx.fill();ctx.fillStyle='#547487';ctx.beginPath();ctx.moveTo(-10,-14);ctx.lineTo(10,-14);ctx.lineTo(9,-1);ctx.lineTo(-9,-1);ctx.closePath();ctx.fill();ctx.fillStyle='#243b4c';roundedRect(ctx,-10,5,20,10,4);ctx.fill();
+ctx.fillStyle='#090e16';ctx.fillRect(-19,-21,5,15);ctx.fillRect(14,-21,5,15);ctx.fillRect(-19,15,5,14);ctx.fillRect(14,15,5,14);
+ctx.fillStyle='#fff2c7';ctx.fillRect(-11,-32,7,3);ctx.fillRect(4,-32,7,3);ctx.fillStyle='#ff4b52';ctx.fillRect(-11,27,7,3);ctx.fillRect(4,27,7,3);
+ctx.fillStyle='#ffffff55';ctx.fillRect(-2,-29,4,4);ctx.restore()}
+function pathEllipse(rx,ry,anticlockwise=false){ctx.beginPath();ctx.ellipse(0,0,rx,ry,0,0,Math.PI*2,anticlockwise)}
+function draw(){
+if(!ctx)return;const sx=canvas.width/W,sy=canvas.height/H;ctx.setTransform(sx,0,0,sy,0,0);ctx.clearRect(0,0,W,H);
+const camX=car.x,camY=car.y;ctx.save();ctx.translate(W/2-camX,H/2-camY);
+ctx.fillStyle='#245033';ctx.fillRect(camX-W,camY-H,W*2,H*2);
+let seed=42;for(let i=0;i<500;i++){seed=(seed*1664525+1013904223)>>>0;const x=(seed%5200)-2600;seed=(seed*1664525+1013904223)>>>0;const y=(seed%6800)-3400;const q=(x/OUTER_X)**2+(y/OUTER_Y)**2;if(q>1.13){ctx.fillStyle=i%3?'#ffffff08':'#091b1028';ctx.fillRect(x,y,3,3)}}
+ctx.save();ctx.scale(1,1);pathEllipse(OUTER_X,OUTER_Y);ctx.fillStyle='#d8dce0';ctx.fill();pathEllipse(OUTER_X-34,OUTER_Y-45);ctx.fillStyle='#333b42';ctx.fill('evenodd');
+pathEllipse(INNER_X,INNER_Y);ctx.fillStyle='#d8dce0';ctx.fill();pathEllipse(INNER_X+30,INNER_Y+40);ctx.fillStyle='#245033';ctx.fill('evenodd');
+pathEllipse((OUTER_X+INNER_X)/2,(OUTER_Y+INNER_Y)/2);ctx.strokeStyle='#ffffff55';ctx.lineWidth=3;ctx.setLineDash([28,28]);ctx.stroke();ctx.setLineDash([]);
+ctx.lineWidth=7;ctx.strokeStyle='#f6f6f2';ctx.beginPath();ctx.ellipse(0,0,OUTER_X-17,OUTER_Y-22,0,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.ellipse(0,0,INNER_X+15,INNER_Y+22,0,0,Math.PI*2);ctx.stroke();
+ctx.lineWidth=3;ctx.strokeStyle='#c6ff4d55';ctx.beginPath();ctx.ellipse(0,0,CENTER_X,CENTER_Y,0,0,Math.PI*2);ctx.stroke();
+ctx.restore();
+// start/finish stripe at the bottom of the circuit
+ctx.save();ctx.translate(0,CENTER_Y);ctx.rotate(0);const sw=54,sh=24;for(let row=0;row<4;row++)for(let col=0;col<8;col++){ctx.fillStyle=(row+col)%2?'#111827':'#f5f7ff';ctx.fillRect(-sw/2+col*sw/8,-sh/2+row*sh/4,sw/8,sh/4)}ctx.restore();
+drawCar(car.x,car.y,car.a);
+ctx.restore();
+const vignette=ctx.createRadialGradient(W/2,H/2,180,W/2,H/2,650);vignette.addColorStop(0,'#0000');vignette.addColorStop(1,'#0006');ctx.fillStyle=vignette;ctx.fillRect(0,0,W,H);
+ctx.fillStyle='#ffffffd9';ctx.font='700 17px system-ui';ctx.textAlign='left';ctx.fillText('CIRCUIT PARK  ·  TEST LAP',20,31);
+ctx.fillStyle='#ffffff99';ctx.font='600 12px system-ui';ctx.fillText(onRoad(car.x,car.y)?'ON TRACK':'OFF TRACK',20,52);
+}
+function update(dt){
+const accel=keys.accelerate?470:0,brake=keys.brake?650:0;
+car.v+=accel*dt;car.v-=brake*dt;
+if(!keys.accelerate&&!keys.brake)car.v*=Math.pow(.988,dt*60);
+car.v=clamp(car.v,-90,470);
+const speedFactor=clamp(Math.abs(car.v)/150,.15,1.15),steerInput=(keys.left?-1:0)+(keys.right?1:0);
+car.steer+=(steerInput-car.steer)*Math.min(1,dt*8);
+car.a+=car.steer*2.25*speedFactor*dt*Math.sign(car.v||1);
+car.x+=Math.cos(car.a)*car.v*dt;car.y+=Math.sin(car.a)*car.v*dt;
+if(!onRoad(car.x,car.y)){car.v*=Math.pow(.94,dt*60);offRoadTime+=dt}else offRoadTime=0;
+if(offRoadTime>2.4){car.v=0;const angle=Math.atan2(car.y/OUTER_Y,car.x/OUTER_X);car.x=Math.cos(angle)*CENTER_X;car.y=Math.sin(angle)*CENTER_Y;offRoadTime=0;beep(150,.12)}
+lapTime=(performance.now()-lapStart)/1000;
+$('speed').innerHTML=Math.round(Math.abs(car.v)*.42)+' <small>KM/H</small>';
+$('status').textContent=onRoad(car.x,car.y)?'RACING':'OFF ROAD';
+$('best').textContent=best?format(best):'--:--';
+}
+function format(s){const m=Math.floor(s/60),sec=(s%60).toFixed(1).padStart(4,'0');return String(m).padStart(2,'0')+':'+sec}
+function loop(now){if(!running||paused)return;const dt=Math.min((now-last)/1000,.035);last=now;update(dt);draw();raf=requestAnimationFrame(loop)}
+function showOverlay(title,msg,button='CONTINUE'){ $('modalTitle').textContent=title;$('modalText').textContent=msg;$('start').textContent=button;$('overlay').classList.remove('hidden')}
+function start(){resetCar();running=true;paused=false;$('overlay').classList.add('hidden');$('pause').textContent='Ⅱ PAUSE';last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);beep(520)}
+function pause(){if(!running)return;paused=!paused;$('pause').textContent=paused?'▶ RESUME':'Ⅱ PAUSE';if(paused){cancelAnimationFrame(raf);showOverlay('RACE PAUSED','Take a breather. Resume when you are ready.','RESUME')}else{$('overlay').classList.add('hidden');last=performance.now();raf=requestAnimationFrame(loop)}}
+$('start').addEventListener('click',()=>{if(running&&paused){paused=false;$('overlay').classList.add('hidden');$('pause').textContent='Ⅱ PAUSE';last=performance.now();raf=requestAnimationFrame(loop)}else start()});
+$('pause').addEventListener('click',pause);$('restart').addEventListener('click',start);
+$('sound').addEventListener('click',()=>{sound=!sound;$('sound').textContent=sound?'♫ SOUND ON':'♫ SOUND OFF';if(sound)beep(500)});
+document.querySelectorAll('[data-key]').forEach(btn=>{const k=btn.dataset.key;const down=e=>{e.preventDefault();keys[k]=true;btn.classList.add('down');try{btn.setPointerCapture(e.pointerId)}catch{}};const up=e=>{e.preventDefault();keys[k]=false;btn.classList.remove('down')};btn.addEventListener('pointerdown',down);btn.addEventListener('pointerup',up);btn.addEventListener('pointercancel',up);btn.addEventListener('lostpointercapture',up)});
+window.addEventListener('keydown',e=>{const map={ArrowUp:'accelerate',KeyW:'accelerate',ArrowDown:'brake',KeyS:'brake',ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right'};const k=map[e.code];if(k){e.preventDefault();keys[k]=true}if(e.code==='Escape'||e.code==='Space'){e.preventDefault();pause()}});
+window.addEventListener('keyup',e=>{const map={ArrowUp:'accelerate',KeyW:'accelerate',ArrowDown:'brake',KeyS:'brake',ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right'};if(map[e.code])keys[map[e.code]]=false});
+window.addEventListener('blur',()=>{keys={};if(running&&!paused)pause()});
+resetCar();draw();
+})();
+</script>
+</body></html>
