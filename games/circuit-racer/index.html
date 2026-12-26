@@ -69,10 +69,10 @@ if(!ctx)return;const sx=canvas.width/W,sy=canvas.height/H;ctx.setTransform(sx,0,
 const camX=car.x,camY=car.y;ctx.save();ctx.translate(W/2-camX,H/2-camY);
 ctx.fillStyle='#245033';ctx.fillRect(camX-W,camY-H,W*2,H*2);
 let seed=42;for(let i=0;i<500;i++){seed=(seed*1664525+1013904223)>>>0;const x=(seed%5200)-2600;seed=(seed*1664525+1013904223)>>>0;const y=(seed%6800)-3400;const q=(x/OUTER_X)**2+(y/OUTER_Y)**2;if(q>1.13){ctx.fillStyle=i%3?'#ffffff08':'#091b1028';ctx.fillRect(x,y,3,3)}}
-ctx.save();ctx.scale(1,1);pathEllipse(OUTER_X,OUTER_Y);ctx.fillStyle='#d8dce0';ctx.fill();pathEllipse(OUTER_X-34,OUTER_Y-45);ctx.fillStyle='#333b42';ctx.fill('evenodd');
-pathEllipse(INNER_X,INNER_Y);ctx.fillStyle='#d8dce0';ctx.fill();pathEllipse(INNER_X+30,INNER_Y+40);ctx.fillStyle='#245033';ctx.fill('evenodd');
+ctx.save();ctx.beginPath();ctx.ellipse(0,0,OUTER_X,OUTER_Y,0,0,Math.PI*2);ctx.ellipse(0,0,INNER_X,INNER_Y,0,0,Math.PI*2);ctx.fillStyle='#343b42';ctx.fill('evenodd');
+ctx.fillStyle='#245033';ctx.beginPath();ctx.ellipse(0,0,INNER_X-2,INNER_Y-2,0,0,Math.PI*2);ctx.fill();
 pathEllipse((OUTER_X+INNER_X)/2,(OUTER_Y+INNER_Y)/2);ctx.strokeStyle='#ffffff55';ctx.lineWidth=3;ctx.setLineDash([28,28]);ctx.stroke();ctx.setLineDash([]);
-ctx.lineWidth=7;ctx.strokeStyle='#f6f6f2';ctx.beginPath();ctx.ellipse(0,0,OUTER_X-17,OUTER_Y-22,0,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.ellipse(0,0,INNER_X+15,INNER_Y+22,0,0,Math.PI*2);ctx.stroke();
+ctx.lineWidth=8;ctx.strokeStyle='#e6e7e3';ctx.beginPath();ctx.ellipse(0,0,OUTER_X-5,OUTER_Y-5,0,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.ellipse(0,0,INNER_X+5,INNER_Y+5,0,0,Math.PI*2);ctx.stroke();
 ctx.lineWidth=3;ctx.strokeStyle='#c6ff4d55';ctx.beginPath();ctx.ellipse(0,0,CENTER_X,CENTER_Y,0,0,Math.PI*2);ctx.stroke();
 ctx.restore();
 // start/finish stripe at the bottom of the circuit
