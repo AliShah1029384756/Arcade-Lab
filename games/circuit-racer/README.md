@@ -7,6 +7,7 @@ A standalone top-down circuit-racing game prototype. It is intentionally distinc
 - Modern top-down circuit visual with asphalt, kerbs, grass and a start/finish marking.
 - Custom Canvas-rendered player sports car and four coloured AI rivals.
 - AI rivals follow the oval circuit at different pace settings.
+- AI rivals start staggered behind the player on the starting grid.
 - Three selectable modes: Quick Race, Time Trial and Endless Drive.
 - Quick Race: three laps against four AI rivals.
 - Time Trial: three solo laps focused on personal-best lap times.
