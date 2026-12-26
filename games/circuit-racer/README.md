@@ -6,7 +6,7 @@ A standalone top-down circuit-racing game prototype. It is intentionally distinc
 
 - Modern top-down circuit visual with asphalt, kerbs, grass and a start/finish marking.
 - Custom Canvas-rendered player sports car and four coloured AI rivals.
-- AI rivals advance around the oval circuit at different pace settings.
+- AI rivals follow the oval circuit at different pace settings.
 - Three-lap race flow with a visual 3-2-1 countdown.
 - Four sequential checkpoint sectors and lap validation.
 - Live lap counter and race-position indicator.
