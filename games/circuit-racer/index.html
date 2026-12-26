@@ -129,6 +129,7 @@ document.querySelectorAll('[data-key]').forEach(btn=>{const k=btn.dataset.key;co
 window.addEventListener('keydown',e=>{const map={ArrowUp:'accelerate',KeyW:'accelerate',ArrowDown:'brake',KeyS:'brake',ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ShiftLeft:'drift',ShiftRight:'drift',KeyX:'nitro'};const k=map[e.code];if(k){e.preventDefault();keys[k]=true}if(e.code==='Escape'||e.code==='Space'){e.preventDefault();pause()}});
 window.addEventListener('keyup',e=>{const map={ArrowUp:'accelerate',KeyW:'accelerate',ArrowDown:'brake',KeyS:'brake',ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ShiftLeft:'drift',ShiftRight:'drift',KeyX:'nitro'};if(map[e.code])keys[map[e.code]]=false});
 window.addEventListener('blur',()=>{keys={};if(running&&!paused)pause()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){keys={};document.querySelectorAll('[data-key]').forEach(btn=>btn.classList.remove('down'));if(running&&!paused)pause()}});
 resetCar();draw();$('nitroFill').style.width='100%';$('nitroValue').textContent='100%';
 })();
 </script>
