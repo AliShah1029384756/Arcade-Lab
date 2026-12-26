@@ -58,7 +58,7 @@ function onRoad(x,y){const q=Math.sqrt((x/OUTER_X)**2+(y/OUTER_Y)**2),inner=Math
 function angleAt(x,y){return Math.atan2(y/CENTER_Y,x/CENTER_X)}
 function progressAt(x,y){return (angleAt(x,y)-START_ANGLE+TAU)%TAU}
 function pointAt(p){const t=START_ANGLE+p;return{x:CENTER_X*Math.cos(t),y:CENTER_Y*Math.sin(t)}}
-function resetCar(){car={x:0,y:CENTER_Y,v:0,a:Math.PI,steer:0};offRoadTime=0;lapTime=0;lapStart=0;lapCrossed=false;raceProgress=0;previousAngle=START_ANGLE;lap=0;checkpoint=1;checkpointMask=0;finished=false;finishTime=0;countdown=3;raceStart=0;aiCars=AI_COLORS.map((color,i)=>({color,progress:(i+1)*.16,speed:245+i*12,skill:.88+i*.035}));$('lap').textContent='0 / '+TOTAL_LAPS;$('position').textContent='1 / 5';$('status').textContent='GRID'}
+function resetCar(){car={x:0,y:CENTER_Y,v:0,a:Math.PI,steer:0};offRoadTime=0;lapTime=0;lapStart=0;lapCrossed=false;raceProgress=0;previousAngle=START_ANGLE;lap=0;checkpoint=1;checkpointMask=0;finished=false;finishTime=0;countdown=3;raceStart=0;aiCars=AI_COLORS.map((color,i)=>({color,progress:(i+1)*.16,speed:[310,335,360,385][i],skill:[.95,.98,1.02,1.05][i]}));$('lap').textContent='0 / '+TOTAL_LAPS;$('position').textContent='1 / 5';$('status').textContent='GRID'}
 function roundedRect(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
 function drawCar(x,y,a,color='#e52e3b'){ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.fillStyle='#0008';roundedRect(ctx,-16,-30,36,68,10);ctx.fill();ctx.translate(-2,-2);
 const body=ctx.createLinearGradient(-17,0,17,0);body.addColorStop(0,shade(color,-.48));body.addColorStop(.25,color);body.addColorStop(.55,shade(color,-.2));body.addColorStop(1,shade(color,-.55));
