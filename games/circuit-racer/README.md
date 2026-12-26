@@ -1,11 +1,17 @@
 # Circuit Racer — Arcade Lab
 
-A standalone top-down circuit-racing project. This is intentionally distinct from **Traffic Racer** (three-lane endless highway driving) and **Car Parking Challenge** (precision parking).
+A standalone top-down circuit-racing game prototype. It is intentionally distinct from **Traffic Racer** (three-lane endless highway driving) and **Car Parking Challenge** (precision parking).
 
-## Current build: Phase 1 foundation
+## Current build: Phase 2 — race system
 
 - Modern top-down circuit visual with asphalt, kerbs, grass and a start/finish marking.
-- Player sports car with custom Canvas rendering.
+- Custom Canvas-rendered player sports car and four coloured AI rivals.
+- AI rivals advance around the oval circuit at different pace settings.
+- Three-lap race flow with a visual 3-2-1 countdown.
+- Four sequential checkpoint sectors and lap validation.
+- Live lap counter and race-position indicator.
+- Opponent proximity affects player speed.
+- Best lap saved locally using LocalStorage.
 - Acceleration, braking, reverse, speed-sensitive steering and passive drag.
 - Off-road slowdown and automatic recovery.
 - Camera follows the player car.
@@ -24,18 +30,16 @@ A standalone top-down circuit-racing project. This is intentionally distinct fro
 
 ## Technical
 
-- Single-file HTML/CSS/JavaScript Canvas prototype for easy GitHub Pages hosting.
+- Single-file HTML/CSS/JavaScript Canvas build for easy GitHub Pages hosting.
 - No backend, account, paid API, game engine or third-party runtime dependency.
-- Local best-lap storage key reserved for upcoming lap timing implementation.
+- Local best-lap storage; no online leaderboard or account sync.
 
-## Roadmap
+## Next phases
 
-1. Foundation: track, player car, camera, driving physics and controls.
-2. Race system: AI rivals, checkpoints, lap validation, countdown and positions.
-3. Driving polish: nitro, drift, collisions, sound and visual effects.
-4. Modes/content: Quick Race, Time Trial, Endless Drive, Championship and additional tracks.
-5. QA and integration into the Arcade Lab game shelf.
+1. Driving polish: nitro, drift, improved collision response, sound and visual effects.
+2. Modes/content: Quick Race refinements, Time Trial, Endless Drive, Championship and additional tracks.
+3. QA and integration into the Arcade Lab game shelf.
 
 ## QA status
 
-Source implementation committed. Syntax and live-device/browser gameplay testing are still required; this phase should be treated as a playable prototype, not a finished release.
+The JavaScript source passes a syntax compilation check. Race progression, AI balance, touch controls, responsive layout, browser storage and live GitHub Pages behaviour still require hands-on browser/device gameplay testing. Treat this as a development build, not a finished release.
