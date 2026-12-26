@@ -26,6 +26,7 @@ A standalone top-down circuit-racing game prototype. It is intentionally distinc
 - Camera follows the player car.
 - Mobile pointer/touch controls and WASD / arrow-key controls.
 - Pause, resume, restart and sound toggle.
+- Automatically pauses and clears held controls when the browser tab/app becomes hidden.
 - Responsive Canvas sizing and device-pixel-ratio cap.
 
 ## Controls
